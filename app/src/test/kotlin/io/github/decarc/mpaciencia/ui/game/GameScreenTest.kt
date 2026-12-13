@@ -59,13 +59,13 @@ class GameScreenTest {
     }
 
     @Test
-    fun `undo button reverts the last move`() {
+    fun `undo button reverts the last move and counts as a move`() {
         show(newGameVm())
         rule.onNodeWithTag("stock").performClick()
         rule.waitForIdle()
         rule.onNodeWithTag("undo").performClick()
         rule.waitForIdle()
-        rule.onNodeWithText("Mov. 0", substring = true).assertExists()
+        rule.onNodeWithText("Mov. 2", substring = true).assertExists()
     }
 
     @Test
