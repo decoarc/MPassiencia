@@ -57,15 +57,29 @@ partida de referência.
   "reiniciada" precisa ficar no salvamento, para sobreviver quando o app é fechado e
   reaberto.
 
+- **Decidido: as dicas não afetam R.**
+- **Decidido: ao vencer, uma animação mostra onde a nova pontuação caiu no ranking.** O
+  ranking completo fica numa entrada do menu inicial.
+
+### 3.1 Referências por modo (decidido em 2026-12-13)
+
+| Modo | J_ref | T_ref |
+|---|---|---|
+| Vira 1 | 379 jogadas | 960 s (16 min) |
+| Vira 3 | 321 jogadas | 880 s (cerca de 15 min) |
+
+- **J_ref** é a média de 5 partidas vencidas por um jogador simulado que sempre segue a
+  primeira dica e usa o "Terminar" quando ele aparece. Vira 1: partidas 1, 2, 4, 5 e 6, com
+  359 a 394 jogadas (a partida 3 travou). Vira 3: partidas 1 a 5, com 310 a 337 jogadas. Os
+  pontos dessas vitórias ficaram entre 2045 e 2120, o que confirma P_ref = 2000.
+- **T_ref é uma estimativa**, porque o jogador simulado não leva tempo. Conta 1 s por toque
+  no monte e 3 s por carta movida (média de 89 toques e 290 cartas movidas no vira 1, e de
+  42 e 279 no vira 3). Deve ser trocado pela média das vitórias reais no teste interno.
+
 ## 4. Pontos em aberto
 
-- **As referências por modo (provisório).** Vira 1 e vira 3 têm números de jogadas e tempos
-  bem diferentes, então cada modo precisa de J_ref e T_ref próprios, ou de um ranking
-  separado. Os valores saem das partidas vencidas no teste interno, e não de um chute.
 - **Escolher de novo o mesmo número.** Pelo "Novo Jogo", o jogador pode digitar de novo o
   número de uma partida que já conhece, e isso funciona como um reinício. Falta decidir se o
   ranking aceita isso, por exemplo só a primeira vitória de cada número e modo.
-- **As dicas.** Hoje são livres e não afetam R. Isso se liga à ideia de dicas como
-  microtransação (`BACKLOG.md`).
-- **A tela.** Onde o ranking aparece (menu inicial, tela de vitória), quantas partidas ele
-  guarda e o que mostra em cada linha.
+- **A tela.** Quantas partidas o ranking guarda, o que mostra em cada linha e se vira 1 e
+  vira 3 ficam juntos ou separados.
