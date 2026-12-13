@@ -81,7 +81,16 @@ partida de referência.
   no monte e 3 s por carta movida (média de 89 toques e 290 cartas movidas no vira 1, e de
   42 e 279 no vira 3). Deve ser trocado pela média das vitórias reais no teste interno.
 
-## 4. Pontos em aberto
+## 4. Tela do ranking
 
-- **A tela.** Quantas partidas o ranking guarda, o que mostra em cada linha e se vira 1 e
-  vira 3 ficam juntos ou separados.
+- **Decidido: um ranking para cada modo** (vira 1 e vira 3), cada um com as **10 melhores**
+  vitórias. A tela do menu inicial tem uma aba ou um seletor para trocar de modo.
+- **Cada linha (provisório):** posição, pontuação final R, tempo, jogadas e data.
+- **Empate (provisório):** a vitória mais antiga fica na frente.
+- **Na vitória (provisório):** se R entra no top 10, a animação mostra a linha nova
+  entrando na posição dela e as de baixo descendo. Se não entra, a tela mostra R e quanto
+  faltou para o 10º lugar.
+
+## 5. Pontos em aberto
+
+Nenhum. Os itens provisórios acima podem mudar na implementação, sem nova decisão.
