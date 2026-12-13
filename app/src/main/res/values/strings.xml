@@ -19,6 +19,9 @@
     <string name="continue_game">▶ Continuar</string>
     <string name="how_to_play">Como Jogar</string>
     <string name="options">Opções</string>
+    <string name="ranking">Ranking</string>
+    <string name="ranking_title">Suas 10 melhores</string>
+    <string name="ranking_empty">Nenhuma vitória ainda neste modo</string>
     <string name="sound_on">Som ligado</string>
     <string name="sound_off">Som desligado</string>
 

@@ -62,6 +62,16 @@ class MenuFlowTest {
     }
 
     @Test
+    fun `Ranking button opens the ranking screen`() {
+        rule.onNodeWithTag("menu-ranking").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithText("Suas 10 melhores").assertExists()
+        rule.onNodeWithTag("back").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("menu-new").assertExists()
+    }
+
+    @Test
     fun `new game from the menu opens the table`() {
         startNewGame()
         rule.onNodeWithTag("stock").assertExists()

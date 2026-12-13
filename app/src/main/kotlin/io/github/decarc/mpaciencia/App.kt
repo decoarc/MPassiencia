@@ -12,6 +12,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -38,6 +39,9 @@ import androidx.lifecycle.compose.currentStateAsState
 import io.github.decarc.mpaciencia.ui.game.GameViewModel
 import io.github.decarc.mpaciencia.ui.menu.MenuScreen
 import io.github.decarc.mpaciencia.ui.menu.NewGameDialog
+import io.github.decarc.mpaciencia.ui.ranking.RankingScreen
+import io.github.decarc.mpaciencia.core.model.DrawMode
+import io.github.decarc.mpaciencia.core.ranking.RankEntry
 import io.github.decarc.mpaciencia.ui.rules.RulesScreen
 import io.github.decarc.mpaciencia.ui.settings.SettingsScreen
 import io.github.decarc.mpaciencia.ui.theme.Cream
@@ -51,6 +55,8 @@ import kotlinx.serialization.Serializable
 
 @Serializable data object SettingsRoute : NavKey
 
+@Serializable data object RankingRoute : NavKey
+
 /** Volta uma tela só se [route] ainda estiver no topo: um toque duplo não esvazia a pilha. */
 fun popIfTop(backStack: MutableList<NavKey>, route: NavKey) {
     if (backStack.size > 1 && backStack.last() == route) backStack.removeAt(backStack.lastIndex)
@@ -59,11 +65,12 @@ fun popIfTop(backStack: MutableList<NavKey>, route: NavKey) {
 @Composable
 fun App() {
     val context = LocalContext.current.applicationContext
+    val rankingStore = remember(context) { FileRankingStore(context.filesDir) }
     val vm: GameViewModel = viewModel(
         factory = GameViewModel.factory(
             FileGameStore(context.filesDir),
             DataStoreSettingsStore(context.settingsDataStore),
-            FileRankingStore(context.filesDir),
+            rankingStore,
         ),
     )
     val ui by vm.state.collectAsStateWithLifecycle()
@@ -110,6 +117,7 @@ fun App() {
                     onNewGame = { showNewGame = true },
                     onRules = { backStack.add(RulesRoute) },
                     onSettings = { backStack.add(SettingsRoute) },
+                    onRanking = { backStack.add(RankingRoute) },
                     onToggleSound = { vm.updateSettings { it.copy(soundOn = !it.soundOn) } },
                 )
             }
@@ -123,6 +131,13 @@ fun App() {
                 )
             }
             entry<RulesRoute> { RulesScreen(onBack = { popIfTop(backStack, RulesRoute) }) }
+            entry<RankingRoute> {
+                // Relê o arquivo a cada abertura: a última vitória já aparece.
+                val ranking by produceState(emptyMap<DrawMode, List<RankEntry>>()) {
+                    value = DrawMode.entries.associateWith { rankingStore.load(it) }
+                }
+                RankingScreen(ranking, settings.defaultDrawMode, onBack = { popIfTop(backStack, RankingRoute) })
+            }
             entry<SettingsRoute> {
                 SettingsScreen(settings, onChange = vm::updateSettings, onBack = { popIfTop(backStack, SettingsRoute) })
             }
