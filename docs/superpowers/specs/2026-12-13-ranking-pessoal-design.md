@@ -57,10 +57,11 @@ partida de referência.
   "reiniciada" precisa ficar no salvamento, para sobreviver quando o app é fechado e
   reaberto.
 
-- **Decidido: toda vitória entra no ranking, mesmo de um número já jogado.** O mesmo número
-  sempre gera a mesma mesa, então quem digita de novo um número que conhece joga com
-  vantagem. Isso foi aceito: com 99999 partidas, decorar as mesas não compensa, e só o
-  "Reiniciar este jogo" fica fora do ranking.
+- **Decidido: o número do jogo é sempre aleatório.** O jogador não pode mais digitar o
+  número no "Novo Jogo" (muda a seção 6.7 da spec base). Como o mesmo número sempre gera a
+  mesma mesa, isso impede que alguém escolha de propósito uma partida que já conhece.
+- **Decidido: toda vitória entra no ranking**, menos as partidas reiniciadas. Se o sorteio
+  repetir um número já jogado, a vitória conta normalmente.
 - **Decidido: as dicas não afetam R.**
 - **Decidido: ao vencer, uma animação mostra onde a nova pontuação caiu no ranking.** O
   ranking completo fica numa entrada do menu inicial.

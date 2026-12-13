@@ -188,6 +188,10 @@ Adaptada da pontuação clássica de Klondike:
 - **Novo Jogo** abre um diálogo com o número do jogo (já preenchido com um número aleatório
   e editável) e o modo (vira 1 ou vira 3), com os botões Cancelar e Jogar. Se houver partida
   em andamento, o app pede confirmação antes de descartá-la.
+  **Mudança decidida em 2026-12-13:** o número passa a ser sempre aleatório e não pode ser
+  digitado. O diálogo só mostra o número sorteado. Assim, ninguém escolhe de propósito uma
+  partida que já conhece (ver `2026-12-13-ranking-pessoal-design.md`). Ainda não está no
+  código.
 - **Como Jogar** é uma tela com as regras da seção 5 em linguagem simples.
 - **Menu dentro da partida (☰):** Continuar, Novo Jogo, Reiniciar este jogo (mesmo número e
   modo), Opções, Como Jogar e Sair para o menu inicial.
