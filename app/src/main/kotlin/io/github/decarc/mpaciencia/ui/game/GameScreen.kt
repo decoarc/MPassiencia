@@ -138,6 +138,7 @@ fun GameScreen(
                     elapsedMs = ui.elapsedMs,
                     gameNumber = game.gameNumber,
                     mode = game.drawMode,
+                    result = ui.winResult,
                     animationSpeed = settings.animationSpeed,
                     onNewGame = onNewGame,
                     onMenu = onExitToMenu,

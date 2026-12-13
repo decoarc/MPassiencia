@@ -44,6 +44,11 @@
     <string name="mode_short_one">Vira 1</string>
     <string name="mode_short_three">Vira 3</string>
     <string name="win_menu">Menu</string>
+    <string name="win_final_score">Pontuação final: %1$s</string>
+    <string name="win_position">%1$dº lugar no ranking!</string>
+    <string name="win_missing">Faltaram %1$s pontos para o 10º lugar</string>
+    <string name="win_restarted">Partida reiniciada não entra no ranking</string>
+    <string name="ranking_row">%1$dº · %2$s · %3$s · %4$d jog. · %5$s</string>
 
     <!-- Como Jogar -->
     <string name="rules_title">Como Jogar</string>
