@@ -57,6 +57,10 @@ partida de referência.
   "reiniciada" precisa ficar no salvamento, para sobreviver quando o app é fechado e
   reaberto.
 
+- **Decidido: toda vitória entra no ranking, mesmo de um número já jogado.** O mesmo número
+  sempre gera a mesma mesa, então quem digita de novo um número que conhece joga com
+  vantagem. Isso foi aceito: com 99999 partidas, decorar as mesas não compensa, e só o
+  "Reiniciar este jogo" fica fora do ranking.
 - **Decidido: as dicas não afetam R.**
 - **Decidido: ao vencer, uma animação mostra onde a nova pontuação caiu no ranking.** O
   ranking completo fica numa entrada do menu inicial.
@@ -78,8 +82,5 @@ partida de referência.
 
 ## 4. Pontos em aberto
 
-- **Escolher de novo o mesmo número.** Pelo "Novo Jogo", o jogador pode digitar de novo o
-  número de uma partida que já conhece, e isso funciona como um reinício. Falta decidir se o
-  ranking aceita isso, por exemplo só a primeira vitória de cada número e modo.
 - **A tela.** Quantas partidas o ranking guarda, o que mostra em cada linha e se vira 1 e
   vira 3 ficam juntos ou separados.
