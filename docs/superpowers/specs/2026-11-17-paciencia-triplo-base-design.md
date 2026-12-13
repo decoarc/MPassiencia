@@ -167,6 +167,8 @@ Adaptada da pontuação clássica de Klondike:
 - A pontuação nunca fica negativa (mínimo 0).
 - Desfazer reverte os pontos da jogada desfeita.
 - "Movimentos" conta cada jogada, inclusive virar o monte. Desfazer não soma movimento.
+  **Mudança decidida em 2026-12-13:** cada desfazer passa a contar como uma jogada (ver
+  `2026-12-13-ranking-pessoal-design.md`). Ainda não está no código.
 
 ### 6.5 Tempo
 - O cronômetro começa na primeira jogada e para quando o app vai para segundo plano ou o
