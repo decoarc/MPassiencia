@@ -28,12 +28,12 @@ class GameScreenTest {
     }
 
     private fun newGameVm(): GameViewModel =
-        GameViewModel(FakeGameStore(), FakeSettingsStore(), FakeClock()).also { it.newGame(1, DrawMode.ONE) }
+        GameViewModel(FakeGameStore(), FakeSettingsStore(), FakeClock(), rankingStore = FakeRankingStore()).also { it.newGame(1, DrawMode.ONE) }
 
     private fun nearWinVm(): GameViewModel {
         val json = javaClass.classLoader!!.getResource("near_win.json")!!.readText()
         val store = FakeGameStore(SavedGame(GameCodec.decode(json)!!, 0))
-        return GameViewModel(store, FakeSettingsStore(), FakeClock()).also { it.continueSaved() }
+        return GameViewModel(store, FakeSettingsStore(), FakeClock(), rankingStore = FakeRankingStore()).also { it.continueSaved() }
     }
 
     @Test

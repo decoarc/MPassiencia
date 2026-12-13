@@ -29,6 +29,7 @@ import io.github.decarc.mpaciencia.audio.SoundPlayer
 import io.github.decarc.mpaciencia.audio.SoundPoolBackend
 import io.github.decarc.mpaciencia.data.DataStoreSettingsStore
 import io.github.decarc.mpaciencia.data.FileGameStore
+import io.github.decarc.mpaciencia.data.FileRankingStore
 import io.github.decarc.mpaciencia.data.settingsDataStore
 import io.github.decarc.mpaciencia.ui.game.GameEntry
 import androidx.lifecycle.Lifecycle
@@ -59,7 +60,11 @@ fun popIfTop(backStack: MutableList<NavKey>, route: NavKey) {
 fun App() {
     val context = LocalContext.current.applicationContext
     val vm: GameViewModel = viewModel(
-        factory = GameViewModel.factory(FileGameStore(context.filesDir), DataStoreSettingsStore(context.settingsDataStore)),
+        factory = GameViewModel.factory(
+            FileGameStore(context.filesDir),
+            DataStoreSettingsStore(context.settingsDataStore),
+            FileRankingStore(context.filesDir),
+        ),
     )
     val ui by vm.state.collectAsStateWithLifecycle()
     val settings by vm.settings.collectAsStateWithLifecycle()

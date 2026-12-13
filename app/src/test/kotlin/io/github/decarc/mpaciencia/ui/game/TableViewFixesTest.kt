@@ -121,7 +121,7 @@ class TableViewFixesTest {
     fun `taps on the win screen do not reach the table underneath`() {
         val json = javaClass.classLoader!!.getResource("near_win.json")!!.readText()
         val fast = FakeSettingsStore(io.github.decarc.mpaciencia.data.Settings(animationSpeed = io.github.decarc.mpaciencia.data.AnimationSpeed.OFF))
-        val vm = GameViewModel(FakeGameStore(SavedGame(GameCodec.decode(json)!!, 0)), fast, FakeClock())
+        val vm = GameViewModel(FakeGameStore(SavedGame(GameCodec.decode(json)!!, 0)), fast, FakeClock(), rankingStore = FakeRankingStore())
         vm.continueSaved()
         rule.setContent { MPacienciaTheme { GameScreen(vm, onOpenMenu = {}, onNewGame = {}) } }
         rule.waitForIdle()
@@ -141,7 +141,7 @@ class TableViewFixesTest {
     @Test
     @Config(qualifiers = "w869dp-h411dp-land-xxhdpi")
     fun `game entry with no saved game sends the player back to the menu`() {
-        val vm = GameViewModel(FakeGameStore(), FakeSettingsStore(), FakeClock())
+        val vm = GameViewModel(FakeGameStore(), FakeSettingsStore(), FakeClock(), rankingStore = FakeRankingStore())
         var missing = 0
         rule.setContent { MPacienciaTheme { GameEntry(vm, onMissing = { missing++ }, onOpenMenu = {}, onNewGame = {}, onExitToMenu = {}) } }
         rule.waitUntil(5_000) { missing == 1 }
@@ -151,7 +151,7 @@ class TableViewFixesTest {
     @Config(qualifiers = "w869dp-h411dp-land-xxhdpi")
     fun `game entry restores the saved game when the screen comes back first`() {
         val store = FakeGameStore(SavedGame(io.github.decarc.mpaciencia.core.engine.Game.new(1, DrawMode.ONE), 0))
-        val vm = GameViewModel(store, FakeSettingsStore(), FakeClock())
+        val vm = GameViewModel(store, FakeSettingsStore(), FakeClock(), rankingStore = FakeRankingStore())
         rule.setContent { MPacienciaTheme { GameEntry(vm, onMissing = {}, onOpenMenu = {}, onNewGame = {}, onExitToMenu = {}) } }
         rule.waitUntil(5_000) { vm.state.value.game != null }
         rule.onNodeWithTag("stock").assertExists()

@@ -26,12 +26,12 @@ class GameScreenshotTest {
         rule.onRoot().captureRoboImage("src/test/snapshots/$name.png")
     }
 
-    private fun newGame() = GameViewModel(FakeGameStore(), FakeSettingsStore(), FakeClock()).also { it.newGame(1, DrawMode.ONE) }
+    private fun newGame() = GameViewModel(FakeGameStore(), FakeSettingsStore(), FakeClock(), rankingStore = FakeRankingStore()).also { it.newGame(1, DrawMode.ONE) }
 
     /** Fim de partida real: colunas longas, tudo virado. */
     private fun lateGame(): GameViewModel {
         val json = javaClass.classLoader!!.getResource("near_win.json")!!.readText()
-        return GameViewModel(FakeGameStore(SavedGame(GameCodec.decode(json)!!, 0)), FakeSettingsStore(), FakeClock())
+        return GameViewModel(FakeGameStore(SavedGame(GameCodec.decode(json)!!, 0)), FakeSettingsStore(), FakeClock(), rankingStore = FakeRankingStore())
             .also { it.continueSaved() }
     }
 

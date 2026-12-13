@@ -54,4 +54,19 @@ class FileGameStoreTest {
         store.save(SavedGame(game, 8))
         assertEquals(8, store.load()!!.elapsedMs)
     }
+
+    @Test
+    fun `restarted survives save and load`() = runTest {
+        store.save(SavedGame(game, 1, restarted = true))
+        kotlin.test.assertTrue(store.load()!!.restarted)
+    }
+
+    @Test
+    fun `old save without restarted loads as false`() = runTest {
+        store.save(SavedGame(game, 1))
+        val file = File(dir, "save.json")
+        file.writeText(file.readText().replace(Regex(""","?\s*"restarted"\s*:\s*false"""), ""))
+        assertFalse(file.readText().contains("restarted"))
+        assertFalse(store.load()!!.restarted)
+    }
 }
