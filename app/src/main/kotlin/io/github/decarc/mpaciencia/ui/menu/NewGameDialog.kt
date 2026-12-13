@@ -6,11 +6,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -25,7 +23,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.decarc.mpaciencia.R
@@ -35,10 +32,6 @@ import io.github.decarc.mpaciencia.ui.theme.Cream
 import io.github.decarc.mpaciencia.ui.theme.Gold
 import io.github.decarc.mpaciencia.ui.theme.Ink
 import kotlin.random.Random
-
-/** Número do jogo válido (1 a 99999), ou `null`. */
-fun parseGameNumber(text: String): Int? =
-    text.trim().toIntOrNull()?.takeIf { it in Deal.MIN_GAME..Deal.MAX_GAME }
 
 private fun randomGameNumber() = Random.nextInt(Deal.MIN_GAME, Deal.MAX_GAME + 1)
 
@@ -50,13 +43,12 @@ fun NewGameDialog(
     onDismiss: () -> Unit,
     initialNumber: Int = randomGameNumber(),
 ) {
-    var text by remember { mutableStateOf(initialNumber.toString()) }
+    // O número é sempre sorteado: quem joga não escolhe uma partida que já conhece.
+    var number by remember { mutableStateOf(initialNumber) }
     var mode by remember { mutableStateOf(defaultMode) }
     var confirming by remember { mutableStateOf(false) }
-    var editing by remember { mutableStateOf(false) }
-    val number = parseGameNumber(text)
 
-    if (confirming && number != null) {
+    if (confirming) {
         AlertDialog(
             onDismissRequest = { confirming = false },
             title = { Text(stringResource(R.string.discard_title)) },
@@ -77,26 +69,15 @@ fun NewGameDialog(
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    if (editing) {
-                        OutlinedTextField(
-                            value = text,
-                            onValueChange = { v -> text = v.filter(Char::isDigit).take(5) },
-                            label = { Text(stringResource(R.string.game_number_label)) },
-                            singleLine = true,
-                            isError = number == null,
-                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                            modifier = Modifier.weight(1f).testTag("game-number"),
-                        )
-                    } else {
-                        // Mostra o número sorteado; o campo (e o teclado) só aparece se a pessoa quiser trocar.
-                        TextButton(
-                            onClick = { editing = true },
-                            modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("game-number-edit"),
-                        ) { Text(stringResource(R.string.game_number_value, text), fontSize = 20.sp) }
-                    }
+                    Text(
+                        stringResource(R.string.game_number_value, number.toString()),
+                        color = Ink,
+                        fontSize = 20.sp,
+                        modifier = Modifier.weight(1f).testTag("game-number"),
+                    )
                     val desc = stringResource(R.string.random_number_desc)
                     TextButton(
-                        onClick = { text = randomGameNumber().toString() },
+                        onClick = { number = randomGameNumber() },
                         modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = desc },
                     ) { Text(stringResource(R.string.random_number)) }
                 }
@@ -106,8 +87,7 @@ fun NewGameDialog(
         },
         confirmButton = {
             Button(
-                onClick = { if (number != null) { if (gameInProgress) confirming = true else onPlay(number, mode) } },
-                enabled = number != null,
+                onClick = { if (gameInProgress) confirming = true else onPlay(number, mode) },
                 colors = ButtonDefaults.buttonColors(containerColor = Gold, contentColor = Ink),
                 modifier = Modifier.testTag("dialog-play"),
             ) { Text(stringResource(R.string.play)) }

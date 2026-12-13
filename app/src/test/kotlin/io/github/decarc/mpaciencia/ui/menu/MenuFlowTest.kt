@@ -1,27 +1,44 @@
 package io.github.decarc.mpaciencia.ui.menu
 
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.decarc.mpaciencia.MainActivity
+import io.github.decarc.mpaciencia.core.model.DrawMode
+import io.github.decarc.mpaciencia.ui.theme.MPacienciaTheme
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import kotlin.test.assertEquals
-import kotlin.test.assertNull
 
-class ParseGameNumberTest {
+@RunWith(AndroidJUnit4::class)
+@Config(qualifiers = "w869dp-h411dp-land-xxhdpi")
+class NewGameDialogTest {
+    @get:Rule
+    val rule = createComposeRule()
+
     @Test
-    fun `parseGameNumber accepts 1 to 99999 only`() {
-        assertEquals(1, parseGameNumber("1"))
-        assertEquals(99999, parseGameNumber("99999"))
-        assertEquals(220, parseGameNumber(" 220 "))
-        listOf("0", "100000", "abc", "", "-5", "12.5").forEach { assertNull(parseGameNumber(it), it) }
+    fun `new game dialog shows the number but cannot edit it`() {
+        var played: Int? = null
+        rule.setContent {
+            MPacienciaTheme {
+                NewGameDialog(DrawMode.ONE, gameInProgress = false, onPlay = { n, _ -> played = n }, onDismiss = {}, initialNumber = 220)
+            }
+        }
+        rule.onNodeWithTag("game-number").assertTextContains("220", substring = true)
+        rule.onAllNodes(hasSetTextAction()).assertCountEquals(0)
+        rule.onAllNodesWithTag("game-number-edit").assertCountEquals(0)
+        rule.onNodeWithTag("dialog-play").performClick()
+        rule.waitForIdle()
+        assertEquals(220, played)
     }
 }
 

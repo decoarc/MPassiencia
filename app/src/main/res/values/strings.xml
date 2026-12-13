@@ -24,8 +24,7 @@
 
     <!-- Novo Jogo -->
     <string name="new_game_title">Novo Jogo</string>
-    <string name="game_number_label">Número do jogo (1 a 99999)</string>
-    <string name="game_number_value">Jogo nº %1$s ✎</string>
+    <string name="game_number_value">Jogo nº %1$s</string>
     <string name="random_number">🎲</string>
     <string name="random_number_desc">Sortear outro número</string>
     <string name="mode_one">Vira 1 carta (médio)</string>
