@@ -138,7 +138,9 @@ class GameViewModel(
     fun finish() {
         val start = _state.value.game ?: return
         if (_state.value.finishing || !AutoComplete.canFinish(start.state)) return
-        _state.update { it.copy(finishing = true) }
+        // O tempo para no toque: a velocidade da animação não pode mudar a pontuação final.
+        stopClock()
+        _state.update { it.copy(finishing = true, elapsedMs = accumulatedMs) }
         viewModelScope.launch {
             while (true) {
                 val current = _state.value.game ?: break
@@ -147,6 +149,7 @@ class GameViewModel(
                 delay(maxOf(30L, settings.value.animationSpeed.moveMillis.toLong()))
             }
             _state.update { it.copy(finishing = false) }
+            if (active) resume()
         }
     }
 
@@ -174,17 +177,21 @@ class GameViewModel(
         onNewGameState(previous, sound = null)
     }
 
-    fun pause() {
-        active = false
+    private fun stopClock() {
         runningSince?.let { accumulatedMs += clock() - it }
         runningSince = null
+    }
+
+    fun pause() {
+        active = false
+        stopClock()
         _state.update { it.copy(elapsedMs = accumulatedMs) }
         if (_state.value.game != null && !_state.value.won) save()
     }
 
     fun resume() {
         active = true
-        if (started && runningSince == null && !_state.value.won) runningSince = clock()
+        if (started && runningSince == null && !_state.value.won && !_state.value.finishing) runningSince = clock()
     }
 
     /** Aplica [move]; `false` se for ilegal (nada muda e nada é salvo). */
@@ -222,8 +229,7 @@ class GameViewModel(
     }
 
     private fun onWin(game: Game) {
-        runningSince?.let { accumulatedMs += clock() - it }
-        runningSince = null
+        stopClock()
         _state.update {
             it.copy(game = game, elapsedMs = accumulatedMs, hint = null, stuck = false, canFinish = false, won = true, hasSavedGame = false)
         }

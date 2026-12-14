@@ -5,7 +5,9 @@ import io.github.decarc.mpaciencia.core.engine.GameCodec
 import io.github.decarc.mpaciencia.core.model.DrawMode
 import io.github.decarc.mpaciencia.core.model.Move
 import io.github.decarc.mpaciencia.core.ranking.FinalScore
+import io.github.decarc.mpaciencia.data.AnimationSpeed
 import io.github.decarc.mpaciencia.data.SavedGame
+import io.github.decarc.mpaciencia.data.Settings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -66,6 +68,25 @@ class GameViewModelRankingTest {
         assertEquals(expected, saved.finalScore)
         assertEquals(42L, saved.wonAtEpochMs)
         assertEquals(game.gameNumber, saved.gameNumber)
+    }
+
+    @Test
+    fun `finishing animation does not count toward the time`() = runTest(dispatcher) {
+        for (speed in listOf(AnimationSpeed.NORMAL, AnimationSpeed.OFF)) {
+            val store = FakeGameStore(nearWin())
+            val vm = GameViewModel(
+                store, FakeSettingsStore(Settings(animationSpeed = speed)), { testScheduler.currentTime },
+                rankingStore = FakeRankingStore(), now = { 42L },
+            )
+            advanceUntilIdle()
+            vm.resume()
+            vm.continueSaved()
+            advanceUntilIdle()
+            vm.finish()
+            advanceUntilIdle()
+            assertTrue(vm.state.value.won)
+            assertEquals(600_000, vm.state.value.elapsedMs, "speed $speed")
+        }
     }
 
     @Test
