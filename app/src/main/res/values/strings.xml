@@ -19,13 +19,15 @@
     <string name="continue_game">▶ Continuar</string>
     <string name="how_to_play">Como Jogar</string>
     <string name="options">Opções</string>
+    <string name="ranking">Ranking</string>
+    <string name="ranking_title">Suas 10 melhores</string>
+    <string name="ranking_empty">Nenhuma vitória ainda neste modo</string>
     <string name="sound_on">Som ligado</string>
     <string name="sound_off">Som desligado</string>
 
     <!-- Novo Jogo -->
     <string name="new_game_title">Novo Jogo</string>
-    <string name="game_number_label">Número do jogo (1 a 99999)</string>
-    <string name="game_number_value">Jogo nº %1$s ✎</string>
+    <string name="game_number_value">Jogo nº %1$s</string>
     <string name="random_number">🎲</string>
     <string name="random_number_desc">Sortear outro número</string>
     <string name="mode_one">Vira 1 carta (médio)</string>
@@ -45,6 +47,11 @@
     <string name="mode_short_one">Vira 1</string>
     <string name="mode_short_three">Vira 3</string>
     <string name="win_menu">Menu</string>
+    <string name="win_final_score">Pontuação final: %1$s</string>
+    <string name="win_position">%1$dº lugar no ranking!</string>
+    <string name="win_missing">Faltaram %1$s pontos para o 10º lugar</string>
+    <string name="win_restarted">Partida reiniciada não entra no ranking</string>
+    <string name="ranking_row">%1$dº · %2$s · %3$s · %4$d jog. · %5$s</string>
 
     <!-- Como Jogar -->
     <string name="rules_title">Como Jogar</string>

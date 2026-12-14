@@ -15,7 +15,10 @@ import io.github.decarc.mpaciencia.core.model.DrawMode
 import io.github.decarc.mpaciencia.core.model.GameState
 import io.github.decarc.mpaciencia.core.model.Move
 import io.github.decarc.mpaciencia.core.model.PileRef
+import io.github.decarc.mpaciencia.core.ranking.FinalScore
+import io.github.decarc.mpaciencia.core.ranking.RankEntry
 import io.github.decarc.mpaciencia.data.GameStore
+import io.github.decarc.mpaciencia.data.RankingStore
 import io.github.decarc.mpaciencia.data.SavedGame
 import io.github.decarc.mpaciencia.data.Settings
 import io.github.decarc.mpaciencia.data.SettingsStore
@@ -38,6 +41,8 @@ class GameViewModel(
     private val settingsStore: SettingsStore,
     private val clock: () -> Long = SystemClock::elapsedRealtime,
     private val hints: (GameState, Move?) -> List<Hint> = Hints::all,
+    private val rankingStore: RankingStore,
+    private val now: () -> Long = System::currentTimeMillis,
 ) : ViewModel() {
     private val _state = MutableStateFlow(GameUiState())
     val state: StateFlow<GameUiState> = _state.asStateFlow()
@@ -66,7 +71,7 @@ class GameViewModel(
     fun elapsedNow(): Long = accumulatedMs + (runningSince?.let { clock() - it } ?: 0L)
 
     fun newGame(number: Int, mode: DrawMode) {
-        startWith(Game.new(number, mode), elapsedMs = 0)
+        startWith(Game.new(number, mode), elapsedMs = 0, restarted = false)
         save()
     }
 
@@ -86,16 +91,20 @@ class GameViewModel(
                 onMissing()
                 return@launch
             }
-            startWith(saved.game, saved.elapsedMs)
+            startWith(saved.game, saved.elapsedMs, saved.restarted)
         }
     }
 
+    /** Recomeça a mesma partida. Se já houve jogada ou desfazer, ela fica fora do ranking. */
     fun restart() {
-        val game = _state.value.game ?: return
-        newGame(game.gameNumber, game.drawMode)
+        val ui = _state.value
+        val game = ui.game ?: return
+        val mark = ui.restarted || game.moves.isNotEmpty() || game.undos > 0
+        startWith(game.restart(), elapsedMs = 0, restarted = mark)
+        save()
     }
 
-    private fun startWith(game: Game, elapsedMs: Long) {
+    private fun startWith(game: Game, elapsedMs: Long, restarted: Boolean) {
         accumulatedMs = elapsedMs
         runningSince = null
         started = elapsedMs > 0 || game.moves.isNotEmpty()
@@ -106,6 +115,7 @@ class GameViewModel(
             canFinish = AutoComplete.canFinish(game.state),
             won = game.state.isWon,
             hasSavedGame = true,
+            restarted = restarted,
         )
     }
 
@@ -128,7 +138,9 @@ class GameViewModel(
     fun finish() {
         val start = _state.value.game ?: return
         if (_state.value.finishing || !AutoComplete.canFinish(start.state)) return
-        _state.update { it.copy(finishing = true) }
+        // O tempo para no toque: a velocidade da animação não pode mudar a pontuação final.
+        stopClock()
+        _state.update { it.copy(finishing = true, elapsedMs = accumulatedMs) }
         viewModelScope.launch {
             while (true) {
                 val current = _state.value.game ?: break
@@ -137,6 +149,7 @@ class GameViewModel(
                 delay(maxOf(30L, settings.value.animationSpeed.moveMillis.toLong()))
             }
             _state.update { it.copy(finishing = false) }
+            if (active) resume()
         }
     }
 
@@ -164,17 +177,21 @@ class GameViewModel(
         onNewGameState(previous, sound = null)
     }
 
-    fun pause() {
-        active = false
+    private fun stopClock() {
         runningSince?.let { accumulatedMs += clock() - it }
         runningSince = null
+    }
+
+    fun pause() {
+        active = false
+        stopClock()
         _state.update { it.copy(elapsedMs = accumulatedMs) }
         if (_state.value.game != null && !_state.value.won) save()
     }
 
     fun resume() {
         active = true
-        if (started && runningSince == null && !_state.value.won) runningSince = clock()
+        if (started && runningSince == null && !_state.value.won && !_state.value.finishing) runningSince = clock()
     }
 
     /** Aplica [move]; `false` se for ilegal (nada muda e nada é salvo). */
@@ -212,12 +229,27 @@ class GameViewModel(
     }
 
     private fun onWin(game: Game) {
-        runningSince?.let { accumulatedMs += clock() - it }
-        runningSince = null
+        stopClock()
         _state.update {
             it.copy(game = game, elapsedMs = accumulatedMs, hint = null, stuck = false, canFinish = false, won = true, hasSavedGame = false)
         }
         viewModelScope.launch { saveLock.withLock { store.clear() } }
+        recordWin(game, accumulatedMs)
+    }
+
+    /** Calcula a pontuação final e, se a partida não foi reiniciada, registra no ranking. */
+    private fun recordWin(game: Game, elapsedMs: Long) {
+        val mode = game.drawMode
+        val finalScore = FinalScore.of(game.state.score, game.moveCount, elapsedMs, mode)
+        if (_state.value.restarted) {
+            _state.update { it.copy(winResult = WinResult(finalScore, null)) }
+            return
+        }
+        val entry = RankEntry(finalScore, game.state.score, game.moveCount, elapsedMs, game.gameNumber, now())
+        viewModelScope.launch {
+            val placement = rankingStore.record(mode, entry)
+            _state.update { if (it.game === game) it.copy(winResult = WinResult(finalScore, placement)) else it }
+        }
     }
 
     private fun soundFor(move: Move, before: GameState, after: GameState): SoundEvent = when {
@@ -232,13 +264,13 @@ class GameViewModel(
     private fun save() {
         val game = _state.value.game ?: return
         if (_state.value.won) return
-        val saved = SavedGame(game, elapsedNow())
+        val saved = SavedGame(game, elapsedNow(), _state.value.restarted)
         viewModelScope.launch { saveLock.withLock { store.save(saved) } }
     }
 
     companion object {
-        fun factory(store: GameStore, settings: SettingsStore): ViewModelProvider.Factory = viewModelFactory {
-            initializer { GameViewModel(store, settings) }
+        fun factory(store: GameStore, settings: SettingsStore, ranking: RankingStore): ViewModelProvider.Factory = viewModelFactory {
+            initializer { GameViewModel(store, settings, rankingStore = ranking) }
         }
     }
 }

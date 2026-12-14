@@ -1,8 +1,12 @@
 # Ranking pessoal: pontuação final (design)
 
-Status: em definição. As decisões marcadas como **decidido** foram tomadas com o autor em
-2026-12-13. As marcadas como **provisório** são sugestões que ainda precisam de confirmação ou
-de dados reais.
+Status: implementado (Plano 3, `docs/superpowers/plans/2026-12-13-plano-3-ranking-pessoal.md`).
+As decisões marcadas como **decidido** foram tomadas com o autor em 2026-12-13. As marcadas
+como **provisório** foram implementadas assim e podem mudar sem nova decisão. T_ref ainda é
+uma estimativa (seção 3.1).
+
+Nota da implementação: o contador de jogadas é `jogadas no estado + 2 × desfazeres`, porque
+cada desfazer tira a jogada desfeita do estado; assim, virar o monte e desfazer conta 2.
 
 ## 1. Objetivo
 

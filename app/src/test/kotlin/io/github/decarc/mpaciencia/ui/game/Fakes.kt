@@ -1,6 +1,10 @@
 package io.github.decarc.mpaciencia.ui.game
 
+import io.github.decarc.mpaciencia.core.model.DrawMode
+import io.github.decarc.mpaciencia.core.ranking.Leaderboard
+import io.github.decarc.mpaciencia.core.ranking.RankEntry
 import io.github.decarc.mpaciencia.data.GameStore
+import io.github.decarc.mpaciencia.data.RankingStore
 import io.github.decarc.mpaciencia.data.SavedGame
 import io.github.decarc.mpaciencia.data.Settings
 import io.github.decarc.mpaciencia.data.SettingsStore
@@ -30,4 +34,13 @@ class FakeClock(var now: Long = 1_000_000L) : () -> Long {
     fun advance(ms: Long) {
         now += ms
     }
+}
+
+class FakeRankingStore : RankingStore {
+    val lists = mutableMapOf<DrawMode, List<RankEntry>>()
+    override suspend fun load(mode: DrawMode) = lists[mode].orEmpty()
+    override suspend fun record(
+        mode: DrawMode,
+        entry: RankEntry,
+    ) = Leaderboard.insert(load(mode), entry).also { lists[mode] = it.entries }
 }

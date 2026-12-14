@@ -8,7 +8,8 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import java.io.File
 
-data class SavedGame(val game: Game, val elapsedMs: Long)
+/** [restarted]: a partida passou por "Reiniciar este jogo" e não entra no ranking. */
+data class SavedGame(val game: Game, val elapsedMs: Long, val restarted: Boolean = false)
 
 interface GameStore {
     suspend fun load(): SavedGame?
@@ -19,7 +20,7 @@ interface GameStore {
 /** Salva a partida em `save.json` (escrita atômica: grava em `.tmp` e renomeia). */
 class FileGameStore(private val dir: File) : GameStore {
     @Serializable
-    private data class SaveFile(val version: Int = 1, val elapsedMs: Long, val game: String)
+    private data class SaveFile(val version: Int = 1, val elapsedMs: Long, val game: String, val restarted: Boolean = false)
 
     private val json = Json {
         ignoreUnknownKeys = true
@@ -31,7 +32,7 @@ class FileGameStore(private val dir: File) : GameStore {
     override suspend fun load(): SavedGame? = withContext(Dispatchers.IO) {
         runCatching {
             val save = json.decodeFromString(SaveFile.serializer(), file.readText())
-            GameCodec.decode(save.game)?.let { SavedGame(it, save.elapsedMs) }
+            GameCodec.decode(save.game)?.let { SavedGame(it, save.elapsedMs, save.restarted) }
         }.getOrNull()
     }
 
@@ -43,7 +44,7 @@ class FileGameStore(private val dir: File) : GameStore {
 
     private fun write(saved: SavedGame) {
         dir.mkdirs()
-        val text = json.encodeToString(SaveFile.serializer(), SaveFile(elapsedMs = saved.elapsedMs, game = GameCodec.encode(saved.game)))
+        val text = json.encodeToString(SaveFile.serializer(), SaveFile(elapsedMs = saved.elapsedMs, game = GameCodec.encode(saved.game), restarted = saved.restarted))
         tmp.writeText(text)
         if (!tmp.renameTo(file)) {
             file.delete()

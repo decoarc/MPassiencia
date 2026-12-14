@@ -3,7 +3,9 @@ package io.github.decarc.mpaciencia.ui
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
@@ -12,10 +14,13 @@ import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
 import io.github.decarc.mpaciencia.core.model.DrawMode
+import io.github.decarc.mpaciencia.core.ranking.Placement
+import io.github.decarc.mpaciencia.core.ranking.RankEntry
 import io.github.decarc.mpaciencia.data.AnimationSpeed
 import io.github.decarc.mpaciencia.data.DataStoreSettingsStore
 import io.github.decarc.mpaciencia.data.Settings
 import io.github.decarc.mpaciencia.ui.game.WinOverlay
+import io.github.decarc.mpaciencia.ui.game.WinResult
 import io.github.decarc.mpaciencia.ui.rules.RulesScreen
 import io.github.decarc.mpaciencia.ui.settings.SettingsScreen
 import io.github.decarc.mpaciencia.ui.theme.MPacienciaTheme
@@ -42,11 +47,21 @@ class WinRulesSettingsTest {
     @get:Rule
     val rule = createComposeRule()
 
-    private fun win(onNewGame: () -> Unit = {}, onMenu: () -> Unit = {}) {
+    private fun rankEntry(score: Int, at: Long) =
+        RankEntry(finalScore = score, points = 2015, moves = 413, elapsedMs = 754_000, gameNumber = 220, wonAtEpochMs = at)
+
+    private val fiveEntries = listOf(61_000, 55_500, 52_340, 47_000, 40_250).mapIndexed { i, s -> rankEntry(s, 1_765_000_000_000L + i) }
+
+    private fun win(
+        result: WinResult? = WinResult(52_340, Placement(fiveEntries, position = 3, missing = null)),
+        onNewGame: () -> Unit = {},
+        onMenu: () -> Unit = {},
+    ) {
         rule.setContent {
             MPacienciaTheme {
                 WinOverlay(
                     score = 2015, moves = 413, elapsedMs = 754_000, gameNumber = 220, mode = DrawMode.THREE,
+                    result = result,
                     animationSpeed = AnimationSpeed.OFF, onNewGame = onNewGame, onMenu = onMenu,
                 )
             }
@@ -63,6 +78,29 @@ class WinRulesSettingsTest {
         rule.onNodeWithText("Tempo: 12:34").assertExists()
         rule.onNodeWithText("Jogo #220 · Vira 3").assertExists()
         rule.onRoot().captureRoboImage("src/test/snapshots/win.png")
+    }
+
+    @Test
+    fun `win overlay shows final score and position`() {
+        win()
+        rule.onNodeWithText("Pontuação final: 52.340").assertExists()
+        rule.onNodeWithText("3º lugar no ranking!").assertExists()
+        rule.onAllNodesWithTag("rank-row").assertCountEquals(5)
+        rule.onNodeWithText("3º · 52.340", substring = true).assertExists()
+    }
+
+    @Test
+    fun `win overlay shows the gap when out of the top 10`() {
+        win(result = WinResult(9_800, Placement(fiveEntries, position = null, missing = 1_200)))
+        rule.onNodeWithText("Faltaram 1.200 pontos para o 10º lugar").assertExists()
+    }
+
+    @Test
+    fun `win overlay tells a restarted game is out`() {
+        win(result = WinResult(48_000, null))
+        rule.onNodeWithText("Pontuação final: 48.000").assertExists()
+        rule.onNodeWithText("Partida reiniciada não entra no ranking").assertExists()
+        rule.onAllNodesWithTag("rank-row").assertCountEquals(0)
     }
 
     @Test
