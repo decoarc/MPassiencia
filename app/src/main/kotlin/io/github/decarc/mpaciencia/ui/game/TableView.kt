@@ -37,12 +37,10 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
-import io.github.decarc.mpaciencia.R
 import io.github.decarc.mpaciencia.core.assist.Hint
 import io.github.decarc.mpaciencia.core.model.Card
 import io.github.decarc.mpaciencia.core.model.DrawMode
@@ -52,7 +50,9 @@ import io.github.decarc.mpaciencia.ui.cards.CardBack
 import io.github.decarc.mpaciencia.ui.cards.CardFace
 import io.github.decarc.mpaciencia.ui.cards.EmptySlot
 import io.github.decarc.mpaciencia.ui.theme.HintOutline
-import io.github.decarc.mpaciencia.ui.theme.TitleCream
+import io.github.decarc.mpaciencia.ui.theme.NumberStyle
+import io.github.decarc.mpaciencia.ui.theme.TableIcons
+import androidx.compose.ui.graphics.vector.ImageVector
 import kotlin.math.roundToInt
 
 /** Uma carta desenhada na mesa: posição em dp (sem rolagem), pilha de origem e quantas cartas vão junto ao tocar. */
@@ -156,7 +156,7 @@ fun TableView(
             if (r.y - scrollY >= g.tableauTop - 0.5f) Slot(Rect(r.x, r.y - scrollY, r.w, r.h), "K", Modifier.testTag("column-$i"))
         }
         Slot(g.waste.copy(w = g.cardW), "", Modifier.testTag("waste"))
-        if (state.stock.isEmpty()) Slot(g.stock, stringResource(R.string.recycle_label), Modifier)
+        if (state.stock.isEmpty()) Slot(g.stock, "", Modifier, TableIcons.Recycle)
 
         // Rolagem da área das colunas (só quando a coluna mais longa não cabe).
         if (g.scrolls) {
@@ -290,8 +290,7 @@ fun TableView(
         if (state.stock.isNotEmpty()) {
             Text(
                 state.stock.size.toString(),
-                color = TitleCream,
-                fontSize = 10.sp,
+                style = NumberStyle.copy(fontSize = 12.sp),
                 modifier = Modifier.zIndex(5_001f).offset((g.stock.x + 2).dp, (g.stock.y + g.cardH + 1).dp),
             )
         }
@@ -316,6 +315,6 @@ fun TableView(
 }
 
 @Composable
-private fun Slot(r: Rect, label: String, modifier: Modifier) {
-    EmptySlot(label, modifier.offset(r.x.dp, r.y.dp).size(r.w.dp, r.h.dp))
+private fun Slot(r: Rect, label: String, modifier: Modifier, icon: ImageVector? = null) {
+    EmptySlot(label, modifier.offset(r.x.dp, r.y.dp).size(r.w.dp, r.h.dp), icon)
 }

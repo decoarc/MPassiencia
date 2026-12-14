@@ -1,6 +1,8 @@
 package io.github.decarc.mpaciencia.ui.menu
 
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
@@ -26,14 +28,15 @@ class NewGameDialogTest {
     val rule = createComposeRule()
 
     @Test
-    fun `new game dialog shows the number but cannot edit it`() {
+    fun `new game dialog hides the number but plays it`() {
         var played: Int? = null
         rule.setContent {
             MPacienciaTheme {
                 NewGameDialog(DrawMode.ONE, gameInProgress = false, onPlay = { n, _ -> played = n }, onDismiss = {}, initialNumber = 220)
             }
         }
-        rule.onNodeWithTag("game-number").assertTextContains("220", substring = true)
+        rule.onAllNodesWithTag("game-number").assertCountEquals(0)
+        rule.onAllNodesWithText("220", substring = true).assertCountEquals(0)
         rule.onAllNodes(hasSetTextAction()).assertCountEquals(0)
         rule.onAllNodesWithTag("game-number-edit").assertCountEquals(0)
         rule.onNodeWithTag("dialog-play").performClick()
@@ -88,7 +91,7 @@ class MenuFlowTest {
         rule.waitForIdle()
         rule.onNodeWithTag("menu-continue").performClick()
         rule.waitForIdle()
-        rule.onNodeWithText("Mov. 1", substring = true).assertExists()
+        rule.onNodeWithTag("stat-moves").assertTextEquals("1")
     }
 
     private fun vm() = androidx.lifecycle.ViewModelProvider(rule.activity)[io.github.decarc.mpaciencia.ui.game.GameViewModel::class.java]

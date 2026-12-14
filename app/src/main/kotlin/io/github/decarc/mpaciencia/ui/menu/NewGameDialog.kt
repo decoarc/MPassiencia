@@ -1,36 +1,22 @@
 package io.github.decarc.mpaciencia.ui.menu
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import io.github.decarc.mpaciencia.R
 import io.github.decarc.mpaciencia.core.engine.Deal
 import io.github.decarc.mpaciencia.core.model.DrawMode
-import io.github.decarc.mpaciencia.ui.theme.Cream
-import io.github.decarc.mpaciencia.ui.theme.Gold
-import io.github.decarc.mpaciencia.ui.theme.Ink
+import io.github.decarc.mpaciencia.ui.theme.ChoiceRow
+import io.github.decarc.mpaciencia.ui.theme.GoldPill
+import io.github.decarc.mpaciencia.ui.theme.TableDialog
+import io.github.decarc.mpaciencia.ui.theme.TableIcons
+import io.github.decarc.mpaciencia.ui.theme.TextAction
 import kotlin.random.Random
 
 private fun randomGameNumber() = Random.nextInt(Deal.MIN_GAME, Deal.MAX_GAME + 1)
@@ -44,66 +30,50 @@ fun NewGameDialog(
     initialNumber: Int = randomGameNumber(),
 ) {
     // O número é sempre sorteado: quem joga não escolhe uma partida que já conhece.
-    var number by remember { mutableStateOf(initialNumber) }
+    val number = remember { initialNumber }
     var mode by remember { mutableStateOf(defaultMode) }
     var confirming by remember { mutableStateOf(false) }
 
     if (confirming) {
-        AlertDialog(
-            onDismissRequest = { confirming = false },
-            title = { Text(stringResource(R.string.discard_title)) },
-            confirmButton = {
-                TextButton(onClick = { onPlay(number, mode) }, modifier = Modifier.testTag("discard-confirm")) {
-                    Text(stringResource(R.string.discard))
-                }
+        TableDialog(
+            onDismiss = { confirming = false },
+            title = stringResource(R.string.discard_title),
+            width = 480.dp,
+            actions = {
+                TextAction(stringResource(R.string.back), onClick = { confirming = false })
+                GoldPill(
+                    stringResource(R.string.discard),
+                    onClick = { onPlay(number, mode) },
+                    height = 48.dp,
+                    modifier = Modifier.testTag("discard-confirm"),
+                )
             },
-            dismissButton = { TextButton(onClick = { confirming = false }) { Text(stringResource(R.string.back)) } },
-            containerColor = Cream,
-        )
+        ) {}
         return
     }
 
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.new_game_title)) },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(
-                        stringResource(R.string.game_number_value, number.toString()),
-                        color = Ink,
-                        fontSize = 20.sp,
-                        modifier = Modifier.weight(1f).testTag("game-number"),
-                    )
-                    val desc = stringResource(R.string.random_number_desc)
-                    TextButton(
-                        onClick = { number = randomGameNumber() },
-                        modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = desc },
-                    ) { Text(stringResource(R.string.random_number)) }
-                }
-                ModeOption(stringResource(R.string.mode_one), mode == DrawMode.ONE) { mode = DrawMode.ONE }
-                ModeOption(stringResource(R.string.mode_three), mode == DrawMode.THREE) { mode = DrawMode.THREE }
-            }
-        },
-        confirmButton = {
-            Button(
+    TableDialog(
+        onDismiss = onDismiss,
+        title = stringResource(R.string.new_game_title),
+        actions = {
+            TextAction(stringResource(R.string.cancel), onClick = onDismiss)
+            GoldPill(
+                stringResource(R.string.play),
                 onClick = { if (gameInProgress) confirming = true else onPlay(number, mode) },
-                colors = ButtonDefaults.buttonColors(containerColor = Gold, contentColor = Ink),
+                icon = TableIcons.Play,
+                height = 48.dp,
                 modifier = Modifier.testTag("dialog-play"),
-            ) { Text(stringResource(R.string.play)) }
+            )
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
-        containerColor = Cream,
-    )
-}
-
-@Composable
-private fun ModeOption(label: String, selected: Boolean, onSelect: () -> Unit) {
-    Row(
-        Modifier.fillMaxWidth().heightIn(min = 48.dp).selectable(selected, onClick = onSelect),
-        verticalAlignment = Alignment.CenterVertically,
     ) {
-        RadioButton(selected = selected, onClick = null)
-        Text(label, modifier = Modifier.semantics { })
+        // O número da partida é sorteado e fica escondido do jogador.
+        ChoiceRow(
+            stringResource(R.string.mode_one), mode == DrawMode.ONE, { mode = DrawMode.ONE },
+            detail = stringResource(R.string.mode_one_level),
+        )
+        ChoiceRow(
+            stringResource(R.string.mode_three), mode == DrawMode.THREE, { mode = DrawMode.THREE },
+            detail = stringResource(R.string.mode_three_level),
+        )
     }
 }

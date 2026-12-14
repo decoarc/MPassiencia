@@ -1,6 +1,8 @@
 package io.github.decarc.mpaciencia.ui.cards
 
 import io.github.decarc.mpaciencia.core.model.Suit
+import io.github.decarc.mpaciencia.ui.theme.CardBlack
+import io.github.decarc.mpaciencia.ui.theme.CardRed
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -11,7 +13,10 @@ class CardFaceTest {
     }
 
     @Test
-    fun `suit symbols`() {
-        assertEquals("♥♦♠♣", Suit.entries.joinToString("") { suitSymbol(it) })
+    fun `hearts and diamonds are red, spades and clubs are black`() {
+        assertEquals(
+            listOf(CardRed, CardRed, CardBlack, CardBlack),
+            listOf(Suit.HEARTS, Suit.DIAMONDS, Suit.SPADES, Suit.CLUBS).map(::suitColor),
+        )
     }
 }
