@@ -7,6 +7,7 @@ import io.github.decarc.mpaciencia.core.model.DrawMode
 import io.github.decarc.mpaciencia.data.FileGameStore
 import io.github.decarc.mpaciencia.data.SavedGame
 import io.github.decarc.mpaciencia.ui.game.FakeClock
+import io.github.decarc.mpaciencia.ui.game.FakeRankingStore
 import io.github.decarc.mpaciencia.ui.game.FakeGameStore
 import io.github.decarc.mpaciencia.ui.game.FakeSettingsStore
 import io.github.decarc.mpaciencia.ui.game.GameViewModel
@@ -37,7 +38,7 @@ class ReviewFixesTest {
 
     @Test
     fun `continueSaved reports a missing save`() = runTest(dispatcher) {
-        val vm = GameViewModel(FakeGameStore(), FakeSettingsStore(), FakeClock())
+        val vm = GameViewModel(FakeGameStore(), FakeSettingsStore(), FakeClock(), rankingStore = FakeRankingStore())
         var missing = 0
         vm.continueSaved(onMissing = { missing++ })
         advanceUntilIdle()
@@ -48,7 +49,7 @@ class ReviewFixesTest {
     @Test
     fun `undo and hint do nothing after the win`() = runTest(dispatcher) {
         val json = javaClass.classLoader!!.getResource("near_win.json")!!.readText()
-        val vm = GameViewModel(FakeGameStore(SavedGame(GameCodec.decode(json)!!, 0)), FakeSettingsStore(), FakeClock())
+        val vm = GameViewModel(FakeGameStore(SavedGame(GameCodec.decode(json)!!, 0)), FakeSettingsStore(), FakeClock(), rankingStore = FakeRankingStore())
         vm.continueSaved()
         advanceUntilIdle()
         vm.finish()
@@ -63,7 +64,7 @@ class ReviewFixesTest {
 
     @Test
     fun `timerRunning reflects resume, pause and the first move`() = runTest(dispatcher) {
-        val vm = GameViewModel(FakeGameStore(), FakeSettingsStore(), FakeClock())
+        val vm = GameViewModel(FakeGameStore(), FakeSettingsStore(), FakeClock(), rankingStore = FakeRankingStore())
         vm.newGame(1, DrawMode.ONE)
         vm.resume()
         assertTrue(!vm.timerRunning)

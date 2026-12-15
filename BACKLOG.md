@@ -5,6 +5,8 @@
 - [ ] **Modo com o celular em pé.** 13 colunas estreitas em que cada carta mostra só o canto (valor e naipe em tamanho grande), jogadas com o toque para mover. A base é só com o celular deitado.
   - Descartados: duas fileiras de colunas (a de cima invade a de baixo quando as colunas crescem) e mesa que desliza para o lado (não dá para arrastar para uma coluna fora da tela).
 - [ ] Monetização e recursos novos, a decidir depois da base pronta.
+- [ ] **Dicas como microtransação.** Hoje as dicas são livres e não afetam a pontuação final. A ideia é cobrar por elas mais tarde. Decidir junto se a dica também deve custar pontos no ranking.
+- [ ] **Ranking global da semana (ou algo do tipo).** Vem depois do ranking pessoal, que usa a pontuação final (pontos, jogadas e tempo). Precisa de servidor e de alguma proteção contra fraude. Uma ideia: todos jogam o mesmo número de partida na semana, para que as pontuações sejam comparáveis.
 
 ## Antes da primeira publicação
 

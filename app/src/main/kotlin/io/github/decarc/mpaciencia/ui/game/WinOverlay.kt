@@ -40,6 +40,8 @@ import io.github.decarc.mpaciencia.core.model.DrawMode
 import io.github.decarc.mpaciencia.core.model.Suit
 import io.github.decarc.mpaciencia.data.AnimationSpeed
 import io.github.decarc.mpaciencia.ui.cards.CardFace
+import io.github.decarc.mpaciencia.ui.ranking.RankingList
+import io.github.decarc.mpaciencia.ui.ranking.formatScore
 import io.github.decarc.mpaciencia.ui.theme.Cream
 import io.github.decarc.mpaciencia.ui.theme.CreamShadow
 import io.github.decarc.mpaciencia.ui.theme.Gold
@@ -54,6 +56,8 @@ fun WinOverlay(
     elapsedMs: Long,
     gameNumber: Int,
     mode: DrawMode,
+    /** `null` enquanto o ranking ainda grava. */
+    result: WinResult?,
     animationSpeed: AnimationSpeed,
     onNewGame: () -> Unit,
     onMenu: () -> Unit,
@@ -70,18 +74,36 @@ fun WinOverlay(
         contentAlignment = Alignment.Center,
     ) {
         if (animationSpeed != AnimationSpeed.OFF) FallingCards()
-        Column(
-            Modifier.width(360.dp).background(Cream, RoundedCornerShape(18.dp)).padding(22.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(6.dp),
+        val placement = result?.placement
+        Row(
+            Modifier.background(Cream, RoundedCornerShape(18.dp)).padding(18.dp),
+            horizontalArrangement = Arrangement.spacedBy(20.dp),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(stringResource(R.string.win_title), color = Ink, fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold, fontSize = 30.sp)
-            Text(stringResource(R.string.win_points, score), color = Ink, fontSize = 18.sp)
-            Text(stringResource(R.string.win_moves, moves), color = Ink, fontSize = 18.sp)
-            Text(stringResource(R.string.win_time, formatElapsed(elapsedMs)), color = Ink, fontSize = 18.sp)
+        Column(
+            Modifier.width(300.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            Text(stringResource(R.string.win_title), color = Ink, fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold, fontSize = 28.sp)
+            if (result != null) {
+                Text(
+                    stringResource(R.string.win_final_score, formatScore(result.finalScore)),
+                    color = Ink, fontWeight = FontWeight.Bold, fontSize = 20.sp,
+                )
+                val line = when {
+                    placement == null -> stringResource(R.string.win_restarted)
+                    placement.position != null -> stringResource(R.string.win_position, placement.position!!)
+                    else -> stringResource(R.string.win_missing, formatScore(placement.missing ?: 0))
+                }
+                Text(line, color = Ink, fontSize = 15.sp)
+            }
+            Text(stringResource(R.string.win_points, score), color = Ink, fontSize = 16.sp)
+            Text(stringResource(R.string.win_moves, moves), color = Ink, fontSize = 16.sp)
+            Text(stringResource(R.string.win_time, formatElapsed(elapsedMs)), color = Ink, fontSize = 16.sp)
             val modeLabel = stringResource(if (mode == DrawMode.ONE) R.string.mode_short_one else R.string.mode_short_three)
-            Text(stringResource(R.string.win_game, gameNumber, modeLabel), color = Ink.copy(alpha = 0.8f), fontSize = 15.sp)
-            Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text(stringResource(R.string.win_game, gameNumber, modeLabel), color = Ink.copy(alpha = 0.8f), fontSize = 14.sp)
+            Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Button(
                     onClick = onNewGame,
                     colors = ButtonDefaults.buttonColors(containerColor = Gold, contentColor = Ink),
@@ -93,6 +115,16 @@ fun WinOverlay(
                     modifier = Modifier.height(50.dp).testTag("win-menu"),
                 ) { Text(stringResource(R.string.win_menu), fontWeight = FontWeight.Bold, fontSize = 17.sp) }
             }
+        }
+        if (placement != null && placement.entries.isNotEmpty()) {
+            RankingList(
+                entries = placement.entries,
+                highlight = placement.position,
+                animate = animationSpeed != AnimationSpeed.OFF,
+                durationMillis = animationSpeed.moveMillis * 3,
+                modifier = Modifier.width(320.dp),
+            )
+        }
         }
     }
 }

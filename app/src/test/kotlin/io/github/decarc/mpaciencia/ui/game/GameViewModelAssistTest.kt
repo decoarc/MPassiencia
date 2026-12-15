@@ -47,7 +47,7 @@ class GameViewModelAssistTest {
     private fun TestScope.vm(
         store: FakeGameStore = FakeGameStore(),
         hints: (io.github.decarc.mpaciencia.core.model.GameState, Move?) -> List<Hint> = Hints::all,
-    ) = GameViewModel(store, FakeSettingsStore(), clock, hints).also { advanceUntilIdle() }
+    ) = GameViewModel(store, FakeSettingsStore(), clock, hints, rankingStore = FakeRankingStore()).also { advanceUntilIdle() }
 
     @Test
     fun `hint cycles through hints and resets after a move`() = runTest(dispatcher) {

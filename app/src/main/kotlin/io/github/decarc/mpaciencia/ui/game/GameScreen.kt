@@ -109,7 +109,7 @@ fun GameScreen(
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Text(
-                stringResource(R.string.game_header, game.gameNumber, game.state.score, game.state.moves, formatElapsed(clockText)),
+                stringResource(R.string.game_header, game.gameNumber, game.state.score, game.moveCount, formatElapsed(clockText)),
                 color = TitleCream,
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 13.sp,
@@ -134,10 +134,11 @@ fun GameScreen(
             Box(Modifier.fillMaxSize().zIndex(30_000f)) {
                 WinOverlay(
                     score = game.state.score,
-                    moves = game.state.moves,
+                    moves = game.moveCount,
                     elapsedMs = ui.elapsedMs,
                     gameNumber = game.gameNumber,
                     mode = game.drawMode,
+                    result = ui.winResult,
                     animationSpeed = settings.animationSpeed,
                     onNewGame = onNewGame,
                     onMenu = onExitToMenu,

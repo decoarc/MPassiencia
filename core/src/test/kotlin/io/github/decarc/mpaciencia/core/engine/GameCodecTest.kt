@@ -2,6 +2,7 @@ package io.github.decarc.mpaciencia.core.engine
 
 import io.github.decarc.mpaciencia.core.allLegalMoves
 import io.github.decarc.mpaciencia.core.model.DrawMode
+import io.github.decarc.mpaciencia.core.model.Move
 import io.github.decarc.mpaciencia.core.random.Pcg32
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -56,5 +57,17 @@ class GameCodecTest {
     fun `unknown fields from a newer version are ignored`() {
         val json = """{"version":1,"gameNumber":7,"drawMode":"ONE","moves":[{"type":"draw"}],"elapsedMs":1234}"""
         assertEquals(1, GameCodec.decode(json)!!.moves.size)
+    }
+
+    @Test
+    fun `undos survive save and load`() {
+        val g = Game.new(7, DrawMode.THREE).play(Move.Draw)!!.undo()!!.play(Move.Draw)!!
+        assertEquals(1, GameCodec.decode(GameCodec.encode(g))!!.undos)
+    }
+
+    @Test
+    fun `old save without undos loads with zero`() {
+        val old = """{"version":1,"gameNumber":7,"drawMode":"THREE","moves":[]}"""
+        assertEquals(0, GameCodec.decode(old)!!.undos)
     }
 }

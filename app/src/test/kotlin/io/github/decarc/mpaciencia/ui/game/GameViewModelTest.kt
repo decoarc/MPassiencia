@@ -32,7 +32,7 @@ class GameViewModelTest {
 
     @After fun tearDown() = Dispatchers.resetMain()
 
-    private fun TestScope.vm(): GameViewModel = GameViewModel(store, FakeSettingsStore(), clock).also { advanceUntilIdle() }
+    private fun TestScope.vm(): GameViewModel = GameViewModel(store, FakeSettingsStore(), clock, rankingStore = FakeRankingStore()).also { advanceUntilIdle() }
 
     // No jogo 1, a coluna 5 tem um Ás de ouros no topo.
     private val aceColumn = PileRef.Tableau(5)

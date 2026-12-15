@@ -109,4 +109,21 @@ class GameTest {
         g.play(Move.Draw)
         assertSame(before, g.state)
     }
+
+    @Test
+    fun `undo counts as a move`() {
+        val g = Game.new(1, DrawMode.ONE).play(Move.Draw)!!.play(Move.Draw)!!
+        val back = g.undo()!!
+        assertEquals(1, back.state.moves)
+        assertEquals(1, back.undos)
+        // virou, virou, desfez: 3 jogadas
+        assertEquals(3, back.moveCount)
+        assertEquals(4, back.play(Move.Draw)!!.moveCount)
+    }
+
+    @Test
+    fun `restart clears undos`() {
+        val g = Game.new(1, DrawMode.ONE).play(Move.Draw)!!.undo()!!
+        assertEquals(0, g.restart().undos)
+    }
 }

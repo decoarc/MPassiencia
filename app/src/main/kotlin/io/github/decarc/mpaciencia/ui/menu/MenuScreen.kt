@@ -61,6 +61,7 @@ fun MenuScreen(
     onRules: () -> Unit,
     onSettings: () -> Unit,
     onToggleSound: () -> Unit,
+    onRanking: () -> Unit = {},
 ) {
     Box(Modifier.fillMaxSize().feltBackground().windowInsetsPadding(WindowInsets.displayCutout)) {
         Row(Modifier.align(Alignment.TopEnd).padding(12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -88,7 +89,10 @@ fun MenuScreen(
                 MenuButton(stringResource(R.string.new_game), primary = false, width = 144.dp, tag = "menu-new", onClick = onNewGame)
                 MenuButton(stringResource(R.string.how_to_play), primary = false, width = 144.dp, tag = "menu-rules", onClick = onRules)
             }
-            MenuButton(stringResource(R.string.options), primary = false, width = 300.dp, tag = "menu-options", onClick = onSettings, modifier = Modifier.padding(top = 10.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.padding(top = 10.dp)) {
+                MenuButton(stringResource(R.string.options), primary = false, width = 144.dp, tag = "menu-options", onClick = onSettings)
+                MenuButton(stringResource(R.string.ranking), primary = false, width = 144.dp, tag = "menu-ranking", onClick = onRanking)
+            }
         }
     }
 }
