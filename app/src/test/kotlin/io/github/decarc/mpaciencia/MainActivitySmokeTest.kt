@@ -17,6 +17,6 @@ class MainActivitySmokeTest {
 
     @Test
     fun `app opens showing the title`() {
-        rule.onNodeWithText("Paciência Triplo").assertIsDisplayed()
+        rule.onNodeWithText("Thirteen Rows").assertIsDisplayed()
     }
 }

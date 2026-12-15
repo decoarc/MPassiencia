@@ -1,5 +1,5 @@
 ---
-name: Paciência Triplo
+name: Thirteen Rows
 description: Mesa de carteado de bolso, com feltro verde, borda de couro e linhas impressas em dourado.
 colors:
   felt-center: "#2F8A4C"
@@ -145,10 +145,10 @@ components:
     rounded: "{rounded.card}"
 ---
 
-# Design System: Paciência Triplo
+# Design System: Thirteen Rows
 
 <!-- impeccable:design-map -->
-Name: Paciência Triplo
+Name: Thirteen Rows
 Colors: primary: gold #FFD34D; secondary: leather #5A3A1E; tertiary: card-red #C4161C; neutral: felt-center #2F8A4C; primary: gold-shadow #C79A12; secondary: leather-dark #3B2512 (+14 more in the sidecar)
 Fonts: Marcellus SC (display, headline, title, label, label-stat); Source Sans 3 (body, number, button-primary, button-secondary, card-index)
 Type sizes: display 42sp, headline 28sp, title 24sp, body 17sp, label 12sp, label-stat 11sp, number 17sp, button-primary 20sp, button-secondary 17sp, card-index 0.33 × largura da carta

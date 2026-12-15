@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Paciência Triplo</string>
+    <string name="app_name" translatable="false">Thirteen Rows</string>
 
     <!-- Tela de jogo -->
     <string name="stat_points">Pontos</string>

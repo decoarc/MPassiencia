@@ -41,7 +41,7 @@ collection. Seeded deals (game number 1–99999) give the same table on any devi
 - Jetpack Compose, Kotlin. Game engine in a pure Kotlin `core` module, kept portable for an iOS port.
 - Cards are drawn in code (no third-party card art). Fonts may be bundled if their license allows.
 - All copy in pt-BR, in `strings.xml`.
-- Commercial name and package id are still undecided; "Paciência Triplo" is provisional.
+- Commercial name: **Thirteen Rows** (decided 2026-12-15; the 13 tableau columns). The game itself is Paciência Triplo. Package id stays `io.github.decarc.mpaciencia`.
 
 ## Brand Commitments
 
