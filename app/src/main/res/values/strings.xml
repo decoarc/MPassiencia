@@ -3,20 +3,21 @@
     <string name="app_name">Paciência Triplo</string>
 
     <!-- Tela de jogo -->
-    <string name="game_header">#%1$d · Pontos %2$d · Mov. %3$d · %4$s</string>
-    <string name="undo">↶ Desfazer</string>
-    <string name="hint">💡 Dica</string>
-    <string name="menu">☰ Menu</string>
+    <string name="stat_points">Pontos</string>
+    <string name="stat_moves">Jogadas</string>
+    <string name="stat_time">Tempo</string>
+    <string name="undo">Desfazer</string>
+    <string name="hint">Dica</string>
+    <string name="menu">Menu</string>
     <string name="finish">Terminar</string>
     <string name="stuck_title">Sem jogadas disponíveis</string>
     <string name="stuck_text">Não há mais jogadas possíveis nesta partida.</string>
     <string name="stuck_undo">Desfazer</string>
     <string name="restart_game">Reiniciar este jogo</string>
     <string name="new_game">Novo Jogo</string>
-    <string name="recycle_label">↻</string>
 
     <!-- Menu inicial -->
-    <string name="continue_game">▶ Continuar</string>
+    <string name="continue_game">Continuar</string>
     <string name="how_to_play">Como Jogar</string>
     <string name="options">Opções</string>
     <string name="ranking">Ranking</string>
@@ -27,11 +28,10 @@
 
     <!-- Novo Jogo -->
     <string name="new_game_title">Novo Jogo</string>
-    <string name="game_number_value">Jogo nº %1$s</string>
-    <string name="random_number">🎲</string>
-    <string name="random_number_desc">Sortear outro número</string>
-    <string name="mode_one">Vira 1 carta (médio)</string>
-    <string name="mode_three">Vira 3 cartas (difícil)</string>
+    <string name="mode_one">Vira 1 carta</string>
+    <string name="mode_one_level">médio</string>
+    <string name="mode_three">Vira 3 cartas</string>
+    <string name="mode_three_level">difícil</string>
     <string name="cancel">Cancelar</string>
     <string name="play">Jogar</string>
     <string name="discard_title">Descartar a partida em andamento?</string>
@@ -40,18 +40,21 @@
 
     <!-- Vitória -->
     <string name="win_title">Você venceu!</string>
-    <string name="win_points">Pontos: %1$d</string>
-    <string name="win_moves">Movimentos: %1$d</string>
-    <string name="win_time">Tempo: %1$s</string>
-    <string name="win_game">Jogo #%1$d · %2$s</string>
     <string name="mode_short_one">Vira 1</string>
     <string name="mode_short_three">Vira 3</string>
     <string name="win_menu">Menu</string>
-    <string name="win_final_score">Pontuação final: %1$s</string>
+    <string name="win_final_score">Pontuação final</string>
     <string name="win_position">%1$dº lugar no ranking!</string>
-    <string name="win_missing">Faltaram %1$s pontos para o 10º lugar</string>
+    <plurals name="win_missing">
+        <item quantity="one">Faltou %1$s ponto para o 10º lugar</item>
+        <item quantity="other">Faltaram %1$s pontos para o 10º lugar</item>
+    </plurals>
     <string name="win_restarted">Partida reiniciada não entra no ranking</string>
-    <string name="ranking_row">%1$dº · %2$s · %3$s · %4$d jog. · %5$s</string>
+    <string name="ranking_position">%1$dº</string>
+    <string name="ranking_col_score">Pontuação</string>
+    <string name="ranking_col_time">Tempo</string>
+    <string name="ranking_col_moves">Jogadas</string>
+    <string name="ranking_col_date">Data</string>
 
     <!-- Como Jogar -->
     <string name="rules_title">Como Jogar</string>

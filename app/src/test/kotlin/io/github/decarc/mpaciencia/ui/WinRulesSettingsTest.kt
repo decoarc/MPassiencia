@@ -4,6 +4,9 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -60,7 +63,7 @@ class WinRulesSettingsTest {
         rule.setContent {
             MPacienciaTheme {
                 WinOverlay(
-                    score = 2015, moves = 413, elapsedMs = 754_000, gameNumber = 220, mode = DrawMode.THREE,
+                    score = 2015, moves = 413, elapsedMs = 754_000, mode = DrawMode.THREE,
                     result = result,
                     animationSpeed = AnimationSpeed.OFF, onNewGame = onNewGame, onMenu = onMenu,
                 )
@@ -70,23 +73,24 @@ class WinRulesSettingsTest {
     }
 
     @Test
-    fun `win overlay shows score, moves, time and game number`() {
+    fun `win overlay shows score, moves, time and mode but not the game number`() {
         win()
         rule.onNodeWithText("Você venceu!").assertExists()
-        rule.onNodeWithText("Pontos: 2015").assertExists()
-        rule.onNodeWithText("Movimentos: 413").assertExists()
-        rule.onNodeWithText("Tempo: 12:34").assertExists()
-        rule.onNodeWithText("Jogo #220 · Vira 3").assertExists()
+        rule.onNodeWithTag("win-points").assertTextEquals("2015")
+        rule.onNodeWithTag("win-moves").assertTextEquals("413")
+        rule.onNodeWithTag("win-time").assertTextEquals("12:34")
+        rule.onNodeWithText("Vira 3 cartas").assertExists()
+        rule.onAllNodesWithText("220", substring = true).assertCountEquals(0)
         rule.onRoot().captureRoboImage("src/test/snapshots/win.png")
     }
 
     @Test
     fun `win overlay shows final score and position`() {
         win()
-        rule.onNodeWithText("Pontuação final: 52.340").assertExists()
+        rule.onNodeWithTag("win-final").assertTextEquals("52.340")
         rule.onNodeWithText("3º lugar no ranking!").assertExists()
         rule.onAllNodesWithTag("rank-row").assertCountEquals(5)
-        rule.onNodeWithText("3º · 52.340", substring = true).assertExists()
+        rule.onAllNodesWithTag("rank-row")[2].assertTextContains("52.340", substring = true)
     }
 
     @Test
@@ -96,9 +100,15 @@ class WinRulesSettingsTest {
     }
 
     @Test
+    fun `win overlay uses the singular for a one point gap`() {
+        win(result = WinResult(9_800, Placement(fiveEntries, position = null, missing = 1)))
+        rule.onNodeWithText("Faltou 1 ponto para o 10º lugar").assertExists()
+    }
+
+    @Test
     fun `win overlay tells a restarted game is out`() {
         win(result = WinResult(48_000, null))
-        rule.onNodeWithText("Pontuação final: 48.000").assertExists()
+        rule.onNodeWithTag("win-final").assertTextEquals("48.000")
         rule.onNodeWithText("Partida reiniciada não entra no ranking").assertExists()
         rule.onAllNodesWithTag("rank-row").assertCountEquals(0)
     }

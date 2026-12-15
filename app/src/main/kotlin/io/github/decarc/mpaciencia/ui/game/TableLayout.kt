@@ -29,7 +29,7 @@ data class TableGeometry(
 
 /** Geometria da mesa com o celular deitado (spec 6.2). Função pura, tudo em dp. */
 object TableLayout {
-    const val TOP_BAR = 40f
+    const val TOP_BAR = 44f
     const val MARGIN = 8f
     const val GAP_RATIO = 0.10f
     const val ASPECT = 1.4f
