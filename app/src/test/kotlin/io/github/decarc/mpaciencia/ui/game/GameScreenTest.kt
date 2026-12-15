@@ -1,6 +1,7 @@
 package io.github.decarc.mpaciencia.ui.game
 
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -37,9 +38,11 @@ class GameScreenTest {
     }
 
     @Test
-    fun `top bar shows number, points and moves`() {
+    fun `top bar shows points and moves but not the game number`() {
         show(newGameVm())
-        rule.onNodeWithText("#1 · Pontos 0 · Mov. 0", substring = true).assertExists()
+        rule.onNodeWithTag("stat-score").assertTextEquals("0")
+        rule.onNodeWithTag("stat-moves").assertTextEquals("0")
+        rule.onAllNodesWithTag("stat-game").assertCountEquals(0)
     }
 
     @Test
@@ -47,7 +50,7 @@ class GameScreenTest {
         show(newGameVm())
         rule.onNodeWithTag("stock").performClick()
         rule.waitForIdle()
-        rule.onNodeWithText("Mov. 1", substring = true).assertExists()
+        rule.onNodeWithTag("stat-moves").assertTextEquals("1")
     }
 
     @Test
@@ -55,7 +58,7 @@ class GameScreenTest {
         show(newGameVm())
         rule.onNodeWithTag("card-1DIAMONDS2").performClick()
         rule.waitForIdle()
-        rule.onNodeWithText("Pontos 15", substring = true).assertExists()
+        rule.onNodeWithTag("stat-score").assertTextEquals("15")
     }
 
     @Test
@@ -65,7 +68,7 @@ class GameScreenTest {
         rule.waitForIdle()
         rule.onNodeWithTag("undo").performClick()
         rule.waitForIdle()
-        rule.onNodeWithText("Mov. 2", substring = true).assertExists()
+        rule.onNodeWithTag("stat-moves").assertTextEquals("2")
     }
 
     @Test

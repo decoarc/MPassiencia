@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          ".superpowers/brainstorm/1491-1794959367/content/menu-estilo.html"
+        ],
+        "createdAt": "2026-11-17T23:50:13.989Z",
+        "reason": "Claude: throwaway brainstorm mockup; flagged text is playing-card corner indexes, which sit near the card edge by design"
+      }
+    ]
+  }
+}

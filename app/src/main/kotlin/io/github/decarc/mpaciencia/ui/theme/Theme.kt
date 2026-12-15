@@ -5,17 +5,18 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 
 private val FeltScheme = lightColorScheme(
-    primary = Ink,
-    onPrimary = TitleCream,
+    primary = Gold,
+    onPrimary = Ink,
     secondary = Gold,
     onSecondary = Ink,
     background = FeltEdge,
     onBackground = TitleCream,
-    surface = Cream,
-    onSurface = Ink,
+    surface = FeltEdge,
+    onSurface = TitleCream,
+    outline = PrintedLine,
 )
 
 @Composable
 fun MPacienciaTheme(content: @Composable () -> Unit) {
-    MaterialTheme(colorScheme = FeltScheme, content = content)
+    MaterialTheme(colorScheme = FeltScheme, typography = AppTypography, content = content)
 }

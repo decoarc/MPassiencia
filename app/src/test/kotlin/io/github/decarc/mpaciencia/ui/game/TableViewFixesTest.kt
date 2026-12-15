@@ -27,6 +27,7 @@ import io.github.decarc.mpaciencia.core.model.Suit
 import io.github.decarc.mpaciencia.core.model.TableauCard
 import io.github.decarc.mpaciencia.data.SavedGame
 import io.github.decarc.mpaciencia.ui.theme.MPacienciaTheme
+import io.github.decarc.mpaciencia.ui.theme.feltBackground
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -94,7 +95,7 @@ class TableViewFixesTest {
         val taps = mutableListOf<PileRef>()
         rule.setContent {
             MPacienciaTheme {
-                Box(Modifier.size(640.dp, 360.dp)) {
+                Box(Modifier.size(640.dp, 360.dp).feltBackground()) {
                     TableView(state, hint = null, moveMillis = 0, onTapStock = {}, onTapCard = { p, _ -> taps += p; true },
                         onDrop = { _, _, _ -> false })
                 }

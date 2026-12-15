@@ -1,22 +1,31 @@
 package io.github.decarc.mpaciencia.ui.game
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -25,18 +34,41 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.decarc.mpaciencia.R
-import io.github.decarc.mpaciencia.ui.theme.Cream
+import io.github.decarc.mpaciencia.ui.theme.BodyStyle
 import io.github.decarc.mpaciencia.ui.theme.Gold
-import io.github.decarc.mpaciencia.ui.theme.Ink
+import io.github.decarc.mpaciencia.ui.theme.GoldPill
+import io.github.decarc.mpaciencia.ui.theme.LabelCaps
+import io.github.decarc.mpaciencia.ui.theme.Leather
+import io.github.decarc.mpaciencia.ui.theme.LeatherDark
+import io.github.decarc.mpaciencia.ui.theme.LinePill
+import io.github.decarc.mpaciencia.ui.theme.NumberStyle
+import io.github.decarc.mpaciencia.ui.theme.PrintedLine
+import io.github.decarc.mpaciencia.ui.theme.Sans
+import io.github.decarc.mpaciencia.ui.theme.Stitch
+import io.github.decarc.mpaciencia.ui.theme.TableDialog
+import io.github.decarc.mpaciencia.ui.theme.TableIcons
+import io.github.decarc.mpaciencia.ui.theme.TextAction
 import io.github.decarc.mpaciencia.ui.theme.TitleCream
 import io.github.decarc.mpaciencia.ui.theme.feltBackground
 import kotlinx.coroutines.Dispatchers
@@ -91,97 +123,131 @@ fun GameScreen(
         }
     }
 
-    Box(Modifier.fillMaxSize().feltBackground().windowInsetsPadding(WindowInsets.displayCutout)) {
-        TableView(
-            state = game.state,
-            hint = ui.hint,
-            moveMillis = settings.animationSpeed.moveMillis,
-            onTapStock = { vm.tapStock() },
-            onTapCard = vm::tapCard,
-            onDrop = vm::drop,
-        )
-
-        // Barra superior.
-        Row(
-            Modifier.fillMaxWidth().height(TableLayout.TOP_BAR.dp).background(Color.Black.copy(alpha = 0.18f))
-                .padding(horizontal = 12.dp).zIndex(20_000f),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
-            Text(
-                stringResource(R.string.game_header, game.gameNumber, game.state.score, game.moveCount, formatElapsed(clockText)),
-                color = TitleCream,
-                fontWeight = FontWeight.SemiBold,
-                fontSize = 13.sp,
+    Box(Modifier.fillMaxSize().feltBackground()) {
+        // A faixa de couro da barra vai de ponta a ponta, por baixo do recorte da câmera.
+        Box(Modifier.fillMaxWidth().height(TableLayout.TOP_BAR.dp).leatherStrip())
+        Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.displayCutout)) {
+            TableView(
+                state = game.state,
+                hint = ui.hint,
+                moveMillis = settings.animationSpeed.moveMillis,
+                onTapStock = { vm.tapStock() },
+                onTapCard = vm::tapCard,
+                onDrop = vm::drop,
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                BarButton(stringResource(R.string.undo), "undo") { vm.undo() }
-                BarButton(stringResource(R.string.hint), "hint") { vm.hint() }
-                BarButton(stringResource(R.string.menu), "menu") { onOpenMenu() }
+
+            Row(
+                Modifier.fillMaxWidth().height(TableLayout.TOP_BAR.dp).padding(start = 14.dp, end = 6.dp).zIndex(20_000f),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Stat(stringResource(R.string.stat_points), game.state.score.toString(), "stat-score")
+                Stat(stringResource(R.string.stat_moves), game.moveCount.toString(), "stat-moves")
+                Stat(stringResource(R.string.stat_time), formatElapsed(clockText), "stat-time", roll = false)
+                Spacer(Modifier.weight(1f))
+                BarAction(TableIcons.Undo, stringResource(R.string.undo), "undo") { vm.undo() }
+                BarAction(TableIcons.Hint, stringResource(R.string.hint), "hint") { vm.hint() }
+                BarAction(TableIcons.Menu, stringResource(R.string.menu), "menu") { onOpenMenu() }
             }
-        }
 
-        if (ui.canFinish && !ui.finishing) {
-            Button(
-                onClick = { vm.finish() },
-                colors = ButtonDefaults.buttonColors(containerColor = Gold, contentColor = Ink),
-                shape = RoundedCornerShape(12.dp),
-                modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 12.dp).zIndex(20_000f).testTag("finish"),
-            ) { Text(stringResource(R.string.finish), fontWeight = FontWeight.Bold, fontSize = 16.sp) }
-        }
-
-        if (ui.won) {
-            Box(Modifier.fillMaxSize().zIndex(30_000f)) {
-                WinOverlay(
-                    score = game.state.score,
-                    moves = game.moveCount,
-                    elapsedMs = ui.elapsedMs,
-                    gameNumber = game.gameNumber,
-                    mode = game.drawMode,
-                    result = ui.winResult,
-                    animationSpeed = settings.animationSpeed,
-                    onNewGame = onNewGame,
-                    onMenu = onExitToMenu,
+            if (ui.canFinish && !ui.finishing) {
+                GoldPill(
+                    stringResource(R.string.finish),
+                    onClick = { vm.finish() },
+                    modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 14.dp).zIndex(20_000f).testTag("finish"),
                 )
+            }
+
+            if (ui.won) {
+                Box(Modifier.fillMaxSize().zIndex(30_000f)) {
+                    WinOverlay(
+                        score = game.state.score,
+                        moves = game.moveCount,
+                        elapsedMs = ui.elapsedMs,
+                        mode = game.drawMode,
+                        result = ui.winResult,
+                        animationSpeed = settings.animationSpeed,
+                        onNewGame = onNewGame,
+                        onMenu = onExitToMenu,
+                    )
+                }
             }
         }
 
         if (ui.stuck) {
-            AlertDialog(
-                onDismissRequest = { vm.dismissStuck() },
-                title = { Text(stringResource(R.string.stuck_title)) },
-                text = { Text(stringResource(R.string.stuck_text)) },
-                confirmButton = {
-                    TextButton(onClick = {
+            TableDialog(
+                onDismiss = { vm.dismissStuck() },
+                title = stringResource(R.string.stuck_title),
+                width = 520.dp,
+                actions = {
+                    TextAction(stringResource(R.string.stuck_undo), onClick = {
+                        vm.dismissStuck()
+                        vm.undo()
+                    })
+                    LinePill(stringResource(R.string.restart_game), onClick = {
+                        vm.dismissStuck()
+                        vm.restart()
+                    })
+                    GoldPill(stringResource(R.string.new_game), height = 48.dp, onClick = {
                         vm.dismissStuck()
                         onNewGame()
-                    }) { Text(stringResource(R.string.new_game)) }
+                    })
                 },
-                dismissButton = {
-                    Row {
-                        TextButton(onClick = {
-                            vm.dismissStuck()
-                            vm.undo()
-                        }) { Text(stringResource(R.string.stuck_undo)) }
-                        TextButton(onClick = {
-                            vm.dismissStuck()
-                            vm.restart()
-                        }) { Text(stringResource(R.string.restart_game)) }
-                    }
-                },
-                containerColor = Cream,
-            )
+            ) { Text(stringResource(R.string.stuck_text), style = BodyStyle) }
         }
     }
 }
 
+/** Faixa de couro com a costura dourada embaixo. */
+private fun Modifier.leatherStrip(): Modifier = drawBehind {
+    drawRect(Brush.verticalGradient(listOf(Leather, LeatherDark)))
+    drawRect(Color.White.copy(alpha = 0.08f), size = Size(size.width, 1.dp.toPx()))
+    val y = size.height - 4.dp.toPx()
+    drawLine(
+        Stitch, Offset(0f, y), Offset(size.width, y), 1.dp.toPx(),
+        pathEffect = PathEffect.dashPathEffect(floatArrayOf(5.dp.toPx(), 3.dp.toPx())),
+    )
+    drawRect(Color.Black.copy(alpha = 0.25f), Offset(0f, size.height - 1.dp.toPx()), Size(size.width, 1.dp.toPx()))
+}
+
+/** Um número do placar: rótulo pequeno em versalete e o valor, que gira dígito a dígito ao mudar. */
 @Composable
-private fun BarButton(label: String, tag: String, onClick: () -> Unit) {
-    Button(
-        onClick = onClick,
-        colors = ButtonDefaults.buttonColors(containerColor = Cream, contentColor = Ink),
-        shape = RoundedCornerShape(8.dp),
-        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 10.dp, vertical = 0.dp),
-        modifier = Modifier.height(30.dp).testTag(tag),
-    ) { Text(label, fontSize = 12.sp, fontWeight = FontWeight.Bold) }
+private fun Stat(label: String, value: String, tag: String, roll: Boolean = true) {
+    Column(Modifier.padding(end = 18.dp)) {
+        Text(label.uppercase(), style = LabelCaps.copy(fontSize = 11.sp, lineHeight = 12.sp, letterSpacing = 0.08.em, color = Gold.copy(alpha = 0.9f)))
+        // Para leitores de tela e testes, o valor é um texto só ("15"), não um dígito por nó.
+        Row(Modifier.testTag(tag).clearAndSetSemantics { text = AnnotatedString(value); contentDescription = "$label $value" }) {
+            value.forEachIndexed { i, ch ->
+                if (roll) {
+                    AnimatedContent(
+                        targetState = ch,
+                        transitionSpec = {
+                            (slideInVertically(tween(180)) { it } + fadeIn(tween(180)))
+                                .togetherWith(slideOutVertically(tween(180)) { -it } + fadeOut(tween(120)))
+                        },
+                        label = "digit-$i",
+                    ) { Text(it.toString(), style = NumberStyle.copy(fontSize = 17.sp, lineHeight = 19.sp)) }
+                } else {
+                    Text(ch.toString(), style = NumberStyle.copy(fontSize = 17.sp, lineHeight = 19.sp))
+                }
+            }
+        }
+    }
+}
+
+/** Ação da barra: ícone e nome numa pílula de contorno dourado; a área de toque ocupa a altura da barra. */
+@Composable
+private fun BarAction(icon: ImageVector, label: String, tag: String, onClick: () -> Unit) {
+    Box(
+        Modifier.fillMaxHeight().clickable(role = Role.Button, onClick = onClick).padding(horizontal = 4.dp).testTag(tag),
+        contentAlignment = Alignment.Center,
+    ) {
+        Row(
+            Modifier.height(32.dp).border(1.dp, PrintedLine, RoundedCornerShape(50)).padding(horizontal = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(icon, null, tint = Gold, modifier = Modifier.size(17.dp))
+            Spacer(Modifier.width(7.dp))
+            Text(label, fontFamily = Sans, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, color = TitleCream)
+        }
+    }
 }

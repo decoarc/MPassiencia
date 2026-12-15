@@ -1,12 +1,10 @@
 package io.github.decarc.mpaciencia
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -15,6 +13,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -44,7 +43,11 @@ import io.github.decarc.mpaciencia.core.model.DrawMode
 import io.github.decarc.mpaciencia.core.ranking.RankEntry
 import io.github.decarc.mpaciencia.ui.rules.RulesScreen
 import io.github.decarc.mpaciencia.ui.settings.SettingsScreen
-import io.github.decarc.mpaciencia.ui.theme.Cream
+import io.github.decarc.mpaciencia.ui.theme.GoldPill
+import io.github.decarc.mpaciencia.ui.theme.LinePill
+import io.github.decarc.mpaciencia.ui.theme.TableDialog
+import io.github.decarc.mpaciencia.ui.theme.TableIcons
+import io.github.decarc.mpaciencia.ui.theme.TextAction
 import kotlinx.serialization.Serializable
 
 @Serializable data object MenuRoute : NavKey
@@ -133,7 +136,7 @@ fun App() {
             entry<RulesRoute> { RulesScreen(onBack = { popIfTop(backStack, RulesRoute) }) }
             entry<RankingRoute> {
                 // Relê o arquivo a cada abertura: a última vitória já aparece.
-                val ranking by produceState(emptyMap<DrawMode, List<RankEntry>>()) {
+                val ranking by produceState<Map<DrawMode, List<RankEntry>>?>(null) {
                     value = DrawMode.entries.associateWith { rankingStore.load(it) }
                 }
                 RankingScreen(ranking, settings.defaultDrawMode, onBack = { popIfTop(backStack, RankingRoute) })
@@ -194,25 +197,24 @@ private fun InGameMenu(
     onRules: () -> Unit,
     onExit: () -> Unit,
 ) {
-    AlertDialog(
-        onDismissRequest = onContinue,
-        confirmButton = {},
-        containerColor = Cream,
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                MenuItem(stringResource(R.string.continue_game), "ingame-continue", onContinue)
-                MenuItem(stringResource(R.string.new_game), "ingame-new", onNewGame)
-                MenuItem(stringResource(R.string.restart_game), "ingame-restart", onRestart)
-                MenuItem(stringResource(R.string.options), "ingame-options", onSettings)
-                MenuItem(stringResource(R.string.how_to_play), "ingame-rules", onRules)
-                MenuItem(stringResource(R.string.exit_to_menu), "ingame-exit", onExit)
-            }
-        },
-    )
+    TableDialog(onDismiss = onContinue, title = null, width = 500.dp) {
+        GoldPill(
+            stringResource(R.string.continue_game),
+            onClick = onContinue,
+            icon = TableIcons.Play,
+            modifier = Modifier.fillMaxWidth().testTag("ingame-continue"),
+        )
+        Spacer(Modifier.height(16.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            LinePill(stringResource(R.string.new_game), onNewGame, Modifier.weight(1f).testTag("ingame-new"))
+            LinePill(stringResource(R.string.restart_game), onRestart, Modifier.weight(1f).testTag("ingame-restart"))
+        }
+        Spacer(Modifier.height(12.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            LinePill(stringResource(R.string.options), onSettings, Modifier.weight(1f).testTag("ingame-options"))
+            LinePill(stringResource(R.string.how_to_play), onRules, Modifier.weight(1f).testTag("ingame-rules"))
+        }
+        Spacer(Modifier.height(8.dp))
+        TextAction(stringResource(R.string.exit_to_menu), onExit, Modifier.align(Alignment.CenterHorizontally).testTag("ingame-exit"))
+    }
 }
-
-@Composable
-private fun MenuItem(label: String, tag: String, onClick: () -> Unit) {
-    TextButton(onClick = onClick, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag(tag)) { Text(label) }
-}
-

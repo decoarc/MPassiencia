@@ -2,6 +2,9 @@
 
 ## Melhorias (depois da base pronta)
 
+- [x] **Melhorar a estilização.** Visual "mesa de carteado" em todas as telas (2026-12-14), com o plural "Faltou 1 ponto", o Ranking sem mostrar "nenhuma vitória" antes de carregar e o número da partida escondido do jogador.
+  - [ ] Conferir num aparelho a animação da nova linha entrando no ranking.
+
 - [ ] **Modo com o celular em pé.** 13 colunas estreitas em que cada carta mostra só o canto (valor e naipe em tamanho grande), jogadas com o toque para mover. A base é só com o celular deitado.
   - Descartados: duas fileiras de colunas (a de cima invade a de baixo quando as colunas crescem) e mesa que desliza para o lado (não dá para arrastar para uma coluna fora da tela).
 - [ ] Monetização e recursos novos, a decidir depois da base pronta.

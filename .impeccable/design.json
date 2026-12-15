@@ -1,0 +1,559 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T00:00:00Z",
+  "title": "Design System: Paciência Triplo",
+  "extensions": {
+    "colorMeta": {
+      "felt-center": {
+        "role": "neutral",
+        "displayName": "Feltro Central",
+        "canonical": "#2F8A4C",
+        "tonalRamp": [
+          "#001200",
+          "#003107",
+          "#00521C",
+          "#107538",
+          "#3E9758",
+          "#63BB7A",
+          "#90DFA2",
+          "#C2FFCF"
+        ]
+      },
+      "felt-edge": {
+        "role": "neutral",
+        "displayName": "Feltro da Borda",
+        "canonical": "#145A2C",
+        "tonalRamp": [
+          "#001101",
+          "#002F10",
+          "#0F4F25",
+          "#2F7142",
+          "#529362",
+          "#75B783",
+          "#9EDBAA",
+          "#CDFDD5"
+        ]
+      },
+      "felt-reading": {
+        "role": "neutral",
+        "displayName": "Feltro de Leitura",
+        "canonical": "lerp(FeltCenter, FeltEdge, 0.45f) (Oklab; hex aproximado)",
+        "tonalRamp": [
+          "#001200",
+          "#00300B",
+          "#005120",
+          "#22733C",
+          "#48965C",
+          "#6CBA7E",
+          "#96DDA5",
+          "#C7FFD2"
+        ]
+      },
+      "leather": {
+        "role": "secondary",
+        "displayName": "Couro",
+        "canonical": "#5A3A1E",
+        "tonalRamp": [
+          "#150700",
+          "#351F0C",
+          "#583A21",
+          "#7B593D",
+          "#9E7A5D",
+          "#C29D7E",
+          "#E5C1A5",
+          "#FFE8D1"
+        ]
+      },
+      "leather-dark": {
+        "role": "secondary",
+        "displayName": "Couro Escuro",
+        "canonical": "#3B2512",
+        "tonalRamp": [
+          "#130902",
+          "#312114",
+          "#533D2B",
+          "#755B47",
+          "#977C67",
+          "#BB9F89",
+          "#DEC4AF",
+          "#FFEAD9"
+        ]
+      },
+      "gold": {
+        "role": "primary",
+        "displayName": "Dourado de Mesa",
+        "canonical": "#FFD34D",
+        "tonalRamp": [
+          "#180600",
+          "#3A1E00",
+          "#5F3A00",
+          "#835A00",
+          "#A67C00",
+          "#CA9F00",
+          "#ECC550",
+          "#FFEC96"
+        ]
+      },
+      "gold-shadow": {
+        "role": "primary",
+        "displayName": "Dourado Sombreado",
+        "canonical": "#C79A12",
+        "tonalRamp": [
+          "#190600",
+          "#3A1E00",
+          "#5F3900",
+          "#835900",
+          "#A77B00",
+          "#CB9E1B",
+          "#EDC35E",
+          "#FFEB9E"
+        ]
+      },
+      "printed-line": {
+        "role": "secondary",
+        "displayName": "Dourado Impresso",
+        "canonical": "Gold.copy(alpha = 0.62f)",
+        "tonalRamp": [
+          "#180600",
+          "#3A1E00",
+          "#5F3A00",
+          "#835A00",
+          "#A67C00",
+          "#CA9F00",
+          "#ECC550",
+          "#FFEC96"
+        ]
+      },
+      "printed-line-faint": {
+        "role": "secondary",
+        "displayName": "Dourado Impresso Leve",
+        "canonical": "Gold.copy(alpha = 0.32f)",
+        "tonalRamp": [
+          "#180600",
+          "#3A1E00",
+          "#5F3A00",
+          "#835A00",
+          "#A67C00",
+          "#CA9F00",
+          "#ECC550",
+          "#FFEC96"
+        ]
+      },
+      "stitch": {
+        "role": "secondary",
+        "displayName": "Costura",
+        "canonical": "Gold.copy(alpha = 0.55f)",
+        "tonalRamp": [
+          "#180600",
+          "#3A1E00",
+          "#5F3A00",
+          "#835A00",
+          "#A67C00",
+          "#CA9F00",
+          "#ECC550",
+          "#FFEC96"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Tinta Verde",
+        "canonical": "#1D4A2A",
+        "tonalRamp": [
+          "#001003",
+          "#0D2C17",
+          "#234C2E",
+          "#406D4B",
+          "#618F6B",
+          "#83B38D",
+          "#AAD6B3",
+          "#D6F9DD"
+        ]
+      },
+      "title-cream": {
+        "role": "neutral",
+        "displayName": "Creme de Título",
+        "canonical": "#FFF6D8",
+        "tonalRamp": [
+          "#0E0B02",
+          "#2A2514",
+          "#49422B",
+          "#696147",
+          "#8A8267",
+          "#ADA589",
+          "#D1C9AF",
+          "#F5EFD9"
+        ]
+      },
+      "cream-muted": {
+        "role": "neutral",
+        "displayName": "Creme Apagado",
+        "canonical": "TitleCream.copy(alpha = 0.72f)",
+        "tonalRamp": [
+          "#0E0B02",
+          "#2A2514",
+          "#49422B",
+          "#696147",
+          "#8A8267",
+          "#ADA589",
+          "#D1C9AF",
+          "#F5EFD9"
+        ]
+      },
+      "cream": {
+        "role": "neutral",
+        "displayName": "Creme",
+        "canonical": "#F3E3B3",
+        "tonalRamp": [
+          "#110A00",
+          "#2D2405",
+          "#4E4118",
+          "#6E6034",
+          "#908155",
+          "#B4A476",
+          "#D7C99E",
+          "#FAEECC"
+        ]
+      },
+      "card-paper": {
+        "role": "neutral",
+        "displayName": "Papel de Carta",
+        "canonical": "#FFFDF6",
+        "tonalRamp": [
+          "#0C0B09",
+          "#262521",
+          "#43423D",
+          "#63615B",
+          "#84827C",
+          "#A7A59E",
+          "#CBC9C3",
+          "#F0EEE9"
+        ]
+      },
+      "card-red": {
+        "role": "tertiary",
+        "displayName": "Vermelho de Naipe",
+        "canonical": "#C4161C",
+        "tonalRamp": [
+          "#2B0000",
+          "#5A0000",
+          "#8C0000",
+          "#B90010",
+          "#E23D38",
+          "#FF655B",
+          "#FF9486",
+          "#FFC7B9"
+        ]
+      },
+      "card-black": {
+        "role": "tertiary",
+        "displayName": "Preto de Naipe",
+        "canonical": "#111111",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#A5A5A5",
+          "#C9C9C9",
+          "#EEEEEE"
+        ]
+      },
+      "card-border": {
+        "role": "neutral",
+        "displayName": "Fio da Carta",
+        "canonical": "#9A9A9A",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#A5A5A5",
+          "#C9C9C9",
+          "#EEEEEE"
+        ]
+      },
+      "back-red": {
+        "role": "tertiary",
+        "displayName": "Vermelho do Verso",
+        "canonical": "#B8322A",
+        "tonalRamp": [
+          "#270000",
+          "#530000",
+          "#830000",
+          "#AE2721",
+          "#D64F43",
+          "#FE7465",
+          "#FF9F8F",
+          "#FFCFC0"
+        ]
+      },
+      "back-red-light": {
+        "role": "tertiary",
+        "displayName": "Vermelho do Verso Claro",
+        "canonical": "#D9473D",
+        "tonalRamp": [
+          "#290000",
+          "#560000",
+          "#860000",
+          "#B21D1A",
+          "#DB493E",
+          "#FF6F61",
+          "#FF9B8B",
+          "#FFCCBD"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Nome do jogo no menu; 34sp quando a altura útil < 340dp."
+      },
+      "headline": {
+        "displayName": "Título impresso",
+        "purpose": "Títulos de tela (26sp) e \"Você venceu!\" (30sp, dourado)."
+      },
+      "title": {
+        "displayName": "Título de painel",
+        "purpose": "Título de diálogos e painéis."
+      },
+      "body": {
+        "displayName": "Texto",
+        "purpose": "Regras, diálogos, opções; 16sp no recibo."
+      },
+      "label": {
+        "displayName": "Versalete",
+        "purpose": "Cabeçalhos de grupo e rótulos, sempre maiúsculas e dourado; nunca abaixo de 11sp."
+      },
+      "label-stat": {
+        "displayName": "Rótulo do placar",
+        "purpose": "Rótulos JOGO/PONTOS/JOGADAS/TEMPO na barra."
+      },
+      "number": {
+        "displayName": "Número tabular",
+        "purpose": "Todo placar, tempo, ranking e recibo (tnum)."
+      },
+      "button-primary": {
+        "displayName": "Botão principal",
+        "purpose": "Texto da pílula dourada."
+      },
+      "button-secondary": {
+        "displayName": "Botão secundário",
+        "purpose": "Pílula de contorno e ação de texto."
+      },
+      "card-index": {
+        "displayName": "Índice da carta",
+        "purpose": "Valor no canto da carta, proporcional à largura."
+      }
+    },
+    "shadows": [
+      {
+        "name": "chip",
+        "value": "Compose shadow 4dp, CircleShape (1dp quando apertada)",
+        "purpose": "Fichas de cassino."
+      },
+      {
+        "name": "gold-pill",
+        "value": "Compose shadow 6dp, ambient/spot pretos",
+        "purpose": "Pílula dourada da ação principal."
+      },
+      {
+        "name": "panel",
+        "value": "Compose shadow 18dp",
+        "purpose": "Diálogos e painel de vitória."
+      },
+      {
+        "name": "slip",
+        "value": "Compose shadow 4dp, canto 4dp",
+        "purpose": "Recibo da vitória."
+      },
+      {
+        "name": "rail-inset",
+        "value": "Stroke 5dp, preto a 28%, na borda do feltro",
+        "purpose": "Couro caindo sobre o feltro."
+      },
+      {
+        "name": "scrim",
+        "value": "Preto a 45% em tela cheia",
+        "purpose": "Véu atrás do painel de vitória."
+      }
+    ],
+    "motion": [
+      {
+        "name": "press",
+        "value": "tween 90ms, escala 0.95",
+        "purpose": "Pílulas ao toque."
+      },
+      {
+        "name": "chip-press",
+        "value": "tween 90ms, translateY 2dp, escala 0.97, sombra 4dp→1dp",
+        "purpose": "Fichas afundam no feltro."
+      },
+      {
+        "name": "digit-roll",
+        "value": "slideInVertically + fadeIn 180ms / slideOut 180ms + fadeOut 120ms",
+        "purpose": "Pontos e jogadas giram dígito a dígito."
+      },
+      {
+        "name": "card-move",
+        "value": "tween(AnimationSpeed.moveMillis); 0 = instantâneo",
+        "purpose": "Movimento das cartas, conforme a opção de velocidade."
+      },
+      {
+        "name": "shake",
+        "value": "±4dp, três passos de 40ms",
+        "purpose": "Jogada inválida."
+      },
+      {
+        "name": "ranking-reveal",
+        "value": "FastOutSlowInEasing, moveMillis × 3, atraso 250ms",
+        "purpose": "Lista do ranking na vitória."
+      },
+      {
+        "name": "win-fall",
+        "value": "24 cartas, ciclo linear de 2600ms",
+        "purpose": "Comemoração; desligada com animações desligadas."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-height",
+        "value": "altura útil < 340dp",
+        "purpose": "Título do menu cai de 42sp para 34sp."
+      },
+      {
+        "name": "reference",
+        "value": "~869 × 411 dp (Galaxy Note 10), paisagem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Pílula dourada",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "A única ação principal da tela (Continuar, Novo Jogo, Jogar, Terminar).",
+      "html": "<div class=\"ds-felt\"><button class=\"ds-gold-pill\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"currentColor\"><path d=\"M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L9.2 4.5A.8.8 0 0 0 8 5.2z\"/></svg><span>Continuar</span></button></div>",
+      "css": ".ds-felt { background: radial-gradient(circle at 50% 40%, #2F8A4C, #145A2C 75%); padding: 32px; } .ds-gold-pill { display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 28px; border-radius: 999px; border: 1px solid #C79A12; background: linear-gradient(#FFD34D, #F2C334); color: #1D4A2A; font-family: 'Source Sans 3', 'Source Sans Pro', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 0.01em; box-shadow: 0 3px 6px rgba(0,0,0,0.35); cursor: pointer; transition: transform 90ms; } .ds-gold-pill:active { transform: scale(0.95); } .ds-gold-pill:focus-visible { outline: 2px solid #FFF6D8; outline-offset: 3px; }"
+    },
+    {
+      "name": "Pílula de contorno",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Ações secundárias com nome; selecionada fica cheia de dourado (abas).",
+      "html": "<div class=\"ds-felt\"><button class=\"ds-line-pill\">Ranking</button> <button class=\"ds-line-pill is-selected\">Vira 1</button></div>",
+      "css": ".ds-felt { background: radial-gradient(circle at 50% 40%, #2F8A4C, #145A2C 75%); padding: 32px; } .ds-line-pill { min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1.2px solid rgba(255,211,77,0.62); background: rgba(0,0,0,0.10); color: #FFF6D8; font-family: 'Source Sans 3', 'Source Sans Pro', sans-serif; font-weight: 600; font-size: 17px; cursor: pointer; transition: transform 90ms; margin-right: 10px; } .ds-line-pill:active { transform: scale(0.95); } .ds-line-pill:focus-visible { outline: 2px solid #FFD34D; outline-offset: 3px; } .ds-line-pill.is-selected { background: #FFD34D; border-color: #FFD34D; color: #1D4A2A; }"
+    },
+    {
+      "name": "Ação da barra",
+      "kind": "nav",
+      "refersTo": "bar-action",
+      "description": "Ícone + rótulo numa pílula de contorno sobre a faixa de couro do jogo.",
+      "html": "<div class=\"ds-leather\"><button class=\"ds-bar-action\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 14L4 9l5-5\"/><path d=\"M4 9h10.5a5.5 5.5 0 0 1 0 11H11\"/></svg><span>Desfazer</span></button></div>",
+      "css": ".ds-leather { background: linear-gradient(#5A3A1E, #3B2512); height: 56px; display: flex; align-items: center; padding: 0 14px; border-bottom: 1px dashed rgba(255,211,77,0.55); } .ds-bar-action { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(255,211,77,0.62); background: transparent; color: #FFF6D8; font-family: 'Source Sans 3', 'Source Sans Pro', sans-serif; font-weight: 600; font-size: 15px; cursor: pointer; } .ds-bar-action svg { color: #FFD34D; width: 17px; height: 17px; } .ds-bar-action:focus-visible { outline: 2px solid #FFD34D; outline-offset: 2px; } .ds-bar-action:active { background: rgba(255,211,77,0.12); }"
+    },
+    {
+      "name": "Ficha de cassino",
+      "kind": "chip",
+      "refersTo": "chip-button",
+      "description": "Botão só de ícone (som, opções, voltar, sortear): afunda no feltro ao toque.",
+      "html": "<div class=\"ds-felt\"><button class=\"ds-chip\" aria-label=\"Opções\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 7h9\"/><path d=\"M19 7h1\"/><path d=\"M4 17h3\"/><path d=\"M13 17h7\"/><path d=\"M16 4.5a2.5 2.5 0 1 1 0 5a2.5 2.5 0 1 1 0-5z\"/><path d=\"M10 14.5a2.5 2.5 0 1 1 0 5a2.5 2.5 0 1 1 0-5z\"/></svg></button></div>",
+      "css": ".ds-felt { background: radial-gradient(circle at 50% 40%, #2F8A4C, #145A2C 75%); padding: 32px; } .ds-chip { width: 48px; height: 48px; border-radius: 50%; border: none; color: #FFF6D8; cursor: pointer; display: grid; place-items: center; background: radial-gradient(circle, rgba(0,0,0,0.18) 0 70%, transparent 71%), repeating-conic-gradient(from -15deg, rgba(243,227,179,0.9) 0 30deg, #1D4A2A 30deg 60deg); box-shadow: 0 2px 4px rgba(0,0,0,0.4), inset 0 0 0 7px transparent; position: relative; transition: transform 90ms, box-shadow 90ms; } .ds-chip::before { content: \"\"; position: absolute; inset: 4px; border-radius: 50%; background: #1D4A2A; z-index: 0; } .ds-chip::after { content: \"\"; position: absolute; inset: 7px; border-radius: 50%; border: 1px solid rgba(255,211,77,0.62); } .ds-chip svg { position: relative; z-index: 1; } .ds-chip:active { transform: translateY(2px) scale(0.97); box-shadow: 0 1px 1px rgba(0,0,0,0.4); } .ds-chip:focus-visible { outline: 2px solid #FFD34D; outline-offset: 3px; }"
+    },
+    {
+      "name": "Painel de mesa",
+      "kind": "card",
+      "refersTo": "table-panel",
+      "description": "Diálogo e painel de vitória: mesinha de couro com costura e feltro de leitura.",
+      "html": "<div class=\"ds-panel\"><div class=\"ds-panel-felt\"><h3 class=\"ds-printed-title\">Novo Jogo</h3><hr class=\"ds-rule\"><p class=\"ds-body\">Escolha o número e o modo.</p></div></div>",
+      "css": ".ds-panel { width: 420px; border-radius: 26px; padding: 9px; background: linear-gradient(#5A3A1E, #3B2512); box-shadow: 0 12px 36px rgba(0,0,0,0.45); outline: 1px dashed rgba(255,211,77,0.55); outline-offset: -5px; } .ds-panel-felt { border-radius: 18px; background: radial-gradient(circle at 50% 40%, #23743D, #145A2C 75%); box-shadow: inset 0 0 0 5px rgba(0,0,0,0.28); padding: 24px 30px; } .ds-printed-title { margin: 0; text-align: center; font-family: 'Marcellus SC', serif; font-weight: 400; font-size: 24px; letter-spacing: 0.08em; color: #FFF6D8; } .ds-rule { border: 0; height: 1px; background: rgba(255,211,77,0.32); margin: 12px 0 10px; } .ds-body { margin: 0; font-family: 'Source Sans 3', 'Source Sans Pro', sans-serif; font-size: 17px; line-height: 25px; color: #FFF6D8; }"
+    },
+    {
+      "name": "Recibo da vitória",
+      "kind": "card",
+      "refersTo": "score-slip",
+      "description": "Único papel creme fora das cartas: itens e total com números tabulares.",
+      "html": "<div class=\"ds-slip\"><div class=\"ds-slip-head\">Jogo #220 · Vira 3</div><div class=\"ds-slip-line\"><span>Pontos</span><b>2015</b></div><div class=\"ds-slip-line\"><span>Tempo</span><b>12:34</b></div><div class=\"ds-slip-total\"><span>Pontuação final</span><b>52.340</b></div></div>",
+      "css": ".ds-slip { width: 300px; background: #F3E3B3; border-radius: 4px; padding: 14px 18px; box-shadow: 0 2px 6px rgba(0,0,0,0.35); color: #1D4A2A; font-family: 'Source Sans 3', 'Source Sans Pro', sans-serif; } .ds-slip-head { font-family: 'Marcellus SC', serif; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(29,74,42,0.75); margin-bottom: 6px; } .ds-slip-line, .ds-slip-total { display: flex; justify-content: space-between; align-items: center; padding: 3px 0; font-size: 16px; } .ds-slip b { font-weight: 600; font-size: 17px; font-feature-settings: \"tnum\"; } .ds-slip-total { border-top: 1.5px solid rgba(29,74,42,0.7); margin-top: 6px; font-weight: 700; font-size: 17px; } .ds-slip-total b { font-weight: 700; font-size: 24px; }"
+    },
+    {
+      "name": "Carta e lugar vazio",
+      "kind": "custom",
+      "refersTo": "card-face",
+      "description": "Carta desenhada (índice grande, naipe vetorial) ao lado do lugar vazio impresso em dourado.",
+      "html": "<div class=\"ds-felt ds-row\"><div class=\"ds-card\"><div class=\"ds-idx\">Q<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"currentColor\"><path d=\"M12 21.6C10.9 20.6 1.8 14.2 1.8 8.1 1.8 4.9 4.2 2.4 7.3 2.4c2 0 3.7 1.1 4.7 2.8 1-1.7 2.7-2.8 4.7-2.8 3.1 0 5.5 2.5 5.5 5.7 0 6.1-9.1 12.5-10.2 13.5z\"/></svg></div><div class=\"ds-face\">Q</div></div><div class=\"ds-slot\">A</div></div>",
+      "css": ".ds-felt { background: radial-gradient(circle at 50% 40%, #2F8A4C, #145A2C 75%); padding: 32px; } .ds-row { display: flex; gap: 12px; } .ds-card, .ds-slot { width: 70px; height: 98px; border-radius: 6.3px; position: relative; } .ds-card { background: #FFFDF6; border: 0.8px solid rgba(154,154,154,0.7); color: #C4161C; } .ds-idx { position: absolute; left: 5px; top: 2px; display: flex; align-items: center; gap: 2px; font-family: 'Source Sans 3', 'Source Sans Pro', sans-serif; font-weight: 700; font-size: 23px; line-height: 1; } .ds-face { position: absolute; left: 15px; top: 31px; width: 40px; height: 39px; border-radius: 4px; background: rgba(196,22,28,0.08); border: 1px solid rgba(196,22,28,0.45); display: grid; place-items: center; font-family: 'Marcellus SC', serif; font-size: 25px; } .ds-slot { background: rgba(0,0,0,0.10); border: 1.2px solid rgba(255,211,77,0.62); color: rgba(255,211,77,0.62); display: grid; place-items: center; font-family: 'Marcellus SC', serif; font-size: 27px; }"
+    },
+    {
+      "name": "Opção de argola",
+      "kind": "input",
+      "refersTo": "choice-row",
+      "description": "Escolha exclusiva com argola dourada (modo de jogo).",
+      "html": "<div class=\"ds-felt\"><label class=\"ds-choice\"><input type=\"radio\" name=\"m\" checked><span class=\"ds-ring\"></span>Vira 1 <em>· Fácil</em></label><label class=\"ds-choice\"><input type=\"radio\" name=\"m\"><span class=\"ds-ring\"></span>Vira 3 <em>· Difícil</em></label></div>",
+      "css": ".ds-felt { background: radial-gradient(circle at 50% 40%, #2F8A4C, #145A2C 75%); padding: 24px 32px; } .ds-choice { display: flex; align-items: center; gap: 14px; min-height: 48px; color: #FFF6D8; font-family: 'Source Sans 3', 'Source Sans Pro', sans-serif; font-size: 17px; cursor: pointer; } .ds-choice input { position: absolute; opacity: 0; } .ds-choice em { font-style: normal; color: rgba(255,246,216,0.72); } .ds-ring { width: 19px; height: 19px; border-radius: 50%; border: 1.6px solid rgba(255,211,77,0.62); display: grid; place-items: center; } .ds-choice input:checked + .ds-ring { border-color: #FFD34D; } .ds-choice input:checked + .ds-ring::after { content: \"\"; width: 12px; height: 12px; border-radius: 50%; background: #FFD34D; } .ds-choice input:checked ~ * { font-weight: 600; } .ds-choice input:focus-visible + .ds-ring { outline: 2px solid #FFD34D; outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "A Mesa de Carteado",
+    "overview": "A tela é uma mesa de carteado. O feltro verde é o chão de tudo, uma borda de couro acolchoado o emoldura, e cada linha de layout (contornos dos lugares das cartas, o arco do menu, divisórias, contornos de botões) é impressa no feltro em tinta dourada. Os controles são objetos da mesa: fichas de cassino para ações de ícone, uma pílula dourada para a ação principal, pílulas de contorno dourado para as secundárias. O papel creme aparece só onde haveria papel de verdade: nas cartas e no recibo da vitória.\n\nO app é paisagem, denso na mesa (14 posições em cima, 13 colunas embaixo) e calmo fora dela. A mesa manda; a moldura recua. Tipografia de título em versalete Marcellus SC bem espaçado, como a impressão do feltro; texto, números e índices das cartas em Source Sans 3 com algarismos tabulares. O movimento é curto e físico: botões afundam ao toque, os números do placar giram dígito a dígito.\n\nRecusado de forma explícita na direção escolhida: caixas creme arredondadas flutuando sobre degradê, ícones emoji ou de fonte, diálogos Material de fábrica.",
+    "keyCharacteristics": [
+      "Feltro radial (centro a 40% da altura) com trama quase invisível, sempre o fundo.",
+      "Borda de couro em dois marrons com costura dourada tracejada (5dp traço, 3dp vão).",
+      "Toda linha estrutural é dourado com transparência, nunca cinza nem branco.",
+      "Uma única ação dourada cheia por tela; o resto é contorno.",
+      "Naipes e ícones são vetores desenhados no app, traço único 2/24.",
+      "Números sempre tabulares."
+    ],
+    "rules": [
+      {
+        "name": "The Printed Ink Rule",
+        "body": "Toda linha estrutural no feltro é dourado com transparência (printed-line ou printed-line-faint). Nenhuma divisória cinza, branca ou preta sólida sobre o feltro.",
+        "section": "colors"
+      },
+      {
+        "name": "The Paper Is Paper Rule",
+        "body": "Creme como superfície só onde existiria papel: cartas (card-paper) e o recibo da vitória (cream). Painéis, diálogos e telas são feltro com couro, nunca caixas creme. As marcas do aro da ficha são a única outra aparição de cream, porque fichas reais têm essas marcas.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Gold Rule",
+        "body": "Cada tela, diálogo ou painel tem no máximo uma pílula dourada cheia (Continuar, Novo Jogo, Jogar, Descartar, Terminar). Escolhas mutuamente exclusivas usam argola (ChoiceRow) ou abas, nunca duas pílulas douradas.",
+        "section": "colors"
+      },
+      {
+        "name": "The Eleven Floor Rule",
+        "body": "Rótulos em versalete nunca abaixo de 11sp; texto corrido nunca abaixo de 15sp. O público inclui muitos jogadores com mais de 40 anos.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "Todo número que muda ou se compara (pontos, jogadas, tempo, ranking, número do jogo, recibo) usa `tnum` (NumberStyle). Os dígitos não \"dançam\". As posições ordinais do ranking (1º, 2º) são a exceção: vão em Marcellus SC dourado, como numeração impressa.",
+        "section": "typography"
+      },
+      {
+        "name": "The Pressed Into Felt Rule",
+        "body": "O toque afunda o objeto: pílulas encolhem para 95% em 90ms; fichas descem 2dp, encolhem 3% e perdem a sombra. Nenhum ripple Material.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** desenhar toda linha estrutural no feltro em printed-line (62%) ou printed-line-faint (32%).",
+      "**Do** usar uma pílula dourada cheia por tela para a ação principal; o resto em pílula de contorno ou ação de texto.",
+      "**Do** usar a ficha de cassino (48dp) só para ações de ícone sem rótulo, sempre com descrição de acessibilidade.",
+      "**Do** dar a ações com nome, inclusive na barra do jogo, ícone + rótulo numa pílula de contorno.",
+      "**Do** manter alvos de toque com no mínimo 48dp em telas e diálogos.",
+      "**Do** usar NumberStyle (`tnum`) para todo placar, tempo, ranking e recibo.",
+      "**Do** desenhar naipes e ícones como vetores próprios (TableIcons, traço 2/24 arredondado; naipes preenchidos).",
+      "**Do** enquadrar telas e painéis com tableSurface (couro + costura + feltro); telas de leitura usam reading = true."
+    ],
+    "donts": [
+      "**Don't** usar caracteres unicode de naipe (♥ ♦ ♠ ♣), emoji ou fontes de ícone: o aparelho pode trocá-los por emoji.",
+      "**Don't** usar creme como superfície de painel, diálogo ou botão; creme é papel (cartas, recibo).",
+      "**Don't** usar rótulos em versalete abaixo de 11sp nem texto corrido abaixo de 15sp.",
+      "**Don't** usar diálogos, ripples ou cartões Material de fábrica; diálogos são TableDialog.",
+      "**Don't** usar sombras duras deslocadas; profundidade é sombra difusa de objeto pousado.",
+      "**Don't** introduzir cores fora de Colors.kt; a paleta é fixada pelo dono."
+    ]
+  }
+}

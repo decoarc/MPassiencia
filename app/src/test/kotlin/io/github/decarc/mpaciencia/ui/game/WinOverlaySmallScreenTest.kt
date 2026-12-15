@@ -32,7 +32,7 @@ class WinOverlaySmallScreenTest {
         rule.setContent {
             MPacienciaTheme {
                 WinOverlay(
-                    score = 2015, moves = 413, elapsedMs = 754_000, gameNumber = 220, mode = DrawMode.THREE,
+                    score = 2015, moves = 413, elapsedMs = 754_000, mode = DrawMode.THREE,
                     result = WinResult(52_340, Placement(entries, position = 3, missing = null)),
                     animationSpeed = AnimationSpeed.OFF, onNewGame = {}, onMenu = {},
                 )
