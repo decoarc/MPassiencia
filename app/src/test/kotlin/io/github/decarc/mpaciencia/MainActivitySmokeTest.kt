@@ -12,7 +12,10 @@ import org.robolectric.annotation.Config
 @RunWith(AndroidJUnit4::class)
 @Config(qualifiers = "w869dp-h411dp-land-xxhdpi")
 class MainActivitySmokeTest {
-    @get:Rule
+    @get:Rule(order = 0)
+    val gift = GiftOpenedRule()
+
+    @get:Rule(order = 1)
     val rule = createAndroidComposeRule<MainActivity>()
 
     @Test

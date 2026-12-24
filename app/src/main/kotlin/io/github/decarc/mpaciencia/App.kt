@@ -30,12 +30,14 @@ import io.github.decarc.mpaciencia.audio.SoundPoolBackend
 import io.github.decarc.mpaciencia.data.DataStoreSettingsStore
 import io.github.decarc.mpaciencia.data.FileGameStore
 import io.github.decarc.mpaciencia.data.FileRankingStore
+import io.github.decarc.mpaciencia.data.GiftStore
 import io.github.decarc.mpaciencia.data.settingsDataStore
 import io.github.decarc.mpaciencia.ui.game.GameEntry
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
 import io.github.decarc.mpaciencia.ui.game.GameViewModel
+import io.github.decarc.mpaciencia.ui.gift.GiftIntro
 import io.github.decarc.mpaciencia.ui.menu.MenuScreen
 import io.github.decarc.mpaciencia.ui.menu.NewGameDialog
 import io.github.decarc.mpaciencia.ui.ranking.RankingScreen
@@ -186,6 +188,9 @@ fun App() {
             onDismiss = { showNewGame = false },
         )
     }
+
+    // Por cima de tudo: só aparece na primeira abertura do app.
+    GiftIntro(remember(context) { GiftStore(context.settingsDataStore) })
 }
 
 @Composable
