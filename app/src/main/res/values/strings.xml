@@ -83,8 +83,4 @@
 
     <!-- Menu da partida -->
     <string name="exit_to_menu">Sair para o menu</string>
-
-    <!-- Presente da primeira abertura -->
-    <string name="gift_description">Um presente com laço vermelho se abrindo</string>
-    <string name="gift_skip">Pular</string>
 </resources>

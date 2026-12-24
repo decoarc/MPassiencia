@@ -13,7 +13,6 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import io.github.decarc.mpaciencia.GiftOpenedRule
 import io.github.decarc.mpaciencia.MainActivity
 import io.github.decarc.mpaciencia.core.model.DrawMode
 import io.github.decarc.mpaciencia.ui.theme.MPacienciaTheme
@@ -50,10 +49,7 @@ class NewGameDialogTest {
 @RunWith(AndroidJUnit4::class)
 @Config(qualifiers = "w869dp-h411dp-land-xxhdpi")
 class MenuFlowTest {
-    @get:Rule(order = 0)
-    val gift = GiftOpenedRule()
-
-    @get:Rule(order = 1)
+    @get:Rule
     val rule = createAndroidComposeRule<MainActivity>()
 
     private fun startNewGame() {
