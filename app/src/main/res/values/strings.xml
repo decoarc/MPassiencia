@@ -72,6 +72,9 @@
     <!-- Opções -->
     <string name="settings_title">Opções</string>
     <string name="settings_default_mode">Modo dos novos jogos</string>
+    <string name="settings_deck">Baralho</string>
+    <string name="deck_simple">Simples</string>
+    <string name="deck_classic">Clássico</string>
     <string name="settings_sound">Som</string>
     <string name="settings_speed">Velocidade das animações</string>
     <string name="speed_normal">Normal</string>

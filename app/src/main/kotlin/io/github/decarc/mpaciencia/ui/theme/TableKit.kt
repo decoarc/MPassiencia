@@ -194,15 +194,23 @@ fun ChoiceRow(
             .selectable(selected, role = Role.RadioButton, onClick = onSelect),
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        ChoiceLabel(label, selected)
+        if (detail != null) {
+            Text("  ·  $detail", style = BodyStyle.copy(color = CreamMuted))
+        }
+    }
+}
+
+/** A argola e o nome de uma opção; quem usa cuida do toque. */
+@Composable
+fun ChoiceLabel(label: String, selected: Boolean) {
+    Row(Modifier.heightIn(min = 40.dp), verticalAlignment = Alignment.CenterVertically) {
         Canvas(Modifier.size(22.dp)) {
             drawCircle(if (selected) Gold else PrintedLine, style = Stroke(1.6.dp.toPx()))
             if (selected) drawCircle(Gold, size.minDimension * 0.27f)
         }
         Spacer(Modifier.width(14.dp))
         Text(label, style = BodyStyle.copy(fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal))
-        if (detail != null) {
-            Text("  ·  $detail", style = BodyStyle.copy(color = CreamMuted))
-        }
     }
 }
 

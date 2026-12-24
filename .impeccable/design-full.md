@@ -279,7 +279,7 @@ Pílula de contorno printed-line de 32dp com ícone dourado de 17dp e rótulo ti
 Sem barra de navegação: o menu é a raiz; telas secundárias voltam pela ficha de voltar no canto superior esquerdo; o menu do jogo é um painel com Continuar em dourado, quatro pílulas de contorno em duas filas e "Sair para o menu" como ação de texto.
 
 ### Cartas (signature)
-Desenhadas em código, proporção 1,4. Face em card-paper com fio card-border; canto superior com valor e naipe na mesma linha; canto inferior invertido; naipe grande no centro (60% da largura no Ás, 48% nos demais); figuras com a letra em Marcellus SC numa moldura de 4dp com a cor do naipe a 8%/45%. Verso próprio: campo back-red com treliça back-red-light, filete branco a 75% e medalhão oval com losango.
+Desenhadas em código, proporção 1,4. Face em card-paper com fio card-border; canto superior com valor e naipe na mesma linha; canto inferior invertido; naipe grande no centro (60% da largura no Ás, 48% nos demais); figuras com a letra em Marcellus SC numa moldura de 4dp com a cor do naipe a 8%/45%. O baralho clássico, escolhido nas Opções, mantém o canto e troca o miolo (45% a 135% da largura, sem canto invertido): naipes contados a 26% da largura (21% no 9 e no 10) e retratos chapados de Valete, Dama e Rei, com a roupa na cor do naipe. Verso próprio: campo back-red com treliça back-red-light, filete branco a 75% e medalhão oval com losango.
 
 ### Lugares vazios
 Contorno printed-line de 1,2dp sobre preto a 10%, canto de carta; letra impressa em Marcellus SC (A nas fundações, K nas colunas) ou ícone (reciclar no monte vazio).

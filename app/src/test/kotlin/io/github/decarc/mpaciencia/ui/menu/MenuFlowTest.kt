@@ -11,6 +11,7 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.decarc.mpaciencia.GiftOpenedRule
 import io.github.decarc.mpaciencia.MainActivity
@@ -96,6 +97,23 @@ class MenuFlowTest {
         rule.onNodeWithTag("menu-continue").performClick()
         rule.waitForIdle()
         rule.onNodeWithTag("stat-moves").assertTextEquals("1")
+    }
+
+    @Test
+    fun `deck chosen during a game changes the cards on the table`() {
+        startNewGame()
+        rule.onAllNodesWithTag("face-classic", useUnmergedTree = true).assertCountEquals(0)
+        rule.onNodeWithTag("menu").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("ingame-options").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("settings-deck-CLASSIC").performScrollTo().performClick()
+        rule.waitUntil(5_000) { vm().settings.value.deckStyle == io.github.decarc.mpaciencia.data.DeckStyle.CLASSIC }
+        rule.onNodeWithTag("back").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("stock").assertExists()
+        // As 13 cartas viradas para cima de uma mesa nova.
+        rule.onAllNodesWithTag("face-classic", useUnmergedTree = true).assertCountEquals(13)
     }
 
     private fun vm() = androidx.lifecycle.ViewModelProvider(rule.activity)[io.github.decarc.mpaciencia.ui.game.GameViewModel::class.java]

@@ -199,6 +199,7 @@ Adaptada da pontuação clássica de Klondike:
 - Modo padrão para novos jogos: vira 1 ou vira 3.
 - Som ligado ou desligado.
 - Velocidade das animações: normal, rápida ou desligada.
+- Baralho: simples (padrão) ou clássico (ver 6.9).
 
 ### 6.9 Cartas (arte própria e simples)
 - Desenhadas no código (Compose Canvas ou vetores próprios), sem imagens de terceiros.
@@ -206,6 +207,9 @@ Adaptada da pontuação clássica de Klondike:
   esquerdo (legíveis em cartas pequenas) e um naipe grande no centro. As figuras (J, Q, K)
   levam a letra grande no centro, sem desenho de personagem. Vermelho para copas e ouros,
   preto para espadas e paus.
+- **Baralho clássico (opcional, 2026-12-24):** o mesmo canto grande; no miolo, os naipes contados
+  (um 6 tem seis) na arrumação tradicional e retratos próprios de Valete, Dama e Rei. Sem canto
+  invertido, para os naipes caberem em cartas pequenas.
 - **Verso:** um padrão próprio, vermelho, com moldura branca.
 - **Espaço vazio:** contorno claro e translúcido sobre o feltro, com "A" nas fundações e "K"
   nas colunas, discretos.

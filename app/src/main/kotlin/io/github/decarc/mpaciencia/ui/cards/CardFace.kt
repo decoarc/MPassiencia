@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
@@ -28,6 +29,7 @@ import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineHeightStyle
@@ -38,6 +40,7 @@ import androidx.compose.ui.unit.em
 import io.github.decarc.mpaciencia.core.model.Card
 import io.github.decarc.mpaciencia.core.model.CardColor
 import io.github.decarc.mpaciencia.core.model.Suit
+import io.github.decarc.mpaciencia.data.DeckStyle
 import io.github.decarc.mpaciencia.ui.theme.BackRed
 import io.github.decarc.mpaciencia.ui.theme.BackRedLight
 import io.github.decarc.mpaciencia.ui.theme.CardBlack
@@ -59,31 +62,27 @@ fun rankLabel(rank: Int): String = when (rank) {
     else -> rank.toString()
 }
 
-private fun filled(name: String, vararg paths: String): ImageVector =
-    ImageVector.Builder(name, 24.dp, 24.dp, 24f, 24f).apply {
-        paths.forEach { addPath(addPathNodes(it), fill = SolidColor(Color.Black)) }
-    }.build()
-
 /** Naipes desenhados (não dependem da fonte do aparelho, que pode trocar ♥ por emoji). */
-private val suitIcons = mapOf(
-    Suit.HEARTS to filled(
-        "hearts",
-        "M12 21.6C10.9 20.6 1.8 14.2 1.8 8.1 1.8 4.9 4.2 2.4 7.3 2.4c2 0 3.7 1.1 4.7 2.8 1-1.7 2.7-2.8 4.7-2.8 3.1 0 5.5 2.5 5.5 5.7 0 6.1-9.1 12.5-10.2 13.5z",
+internal val suitPaths = mapOf(
+    Suit.HEARTS to listOf("M12 21.6C10.9 20.6 1.8 14.2 1.8 8.1 1.8 4.9 4.2 2.4 7.3 2.4c2 0 3.7 1.1 4.7 2.8 1-1.7 2.7-2.8 4.7-2.8 3.1 0 5.5 2.5 5.5 5.7 0 6.1-9.1 12.5-10.2 13.5z",
     ),
-    Suit.DIAMONDS to filled("diamonds", "M12 1.2L20.6 12 12 22.8 3.4 12z"),
-    Suit.SPADES to filled(
-        "spades",
-        "M12 1.4C10.8 3.2 2.8 9.2 2.8 14.1c0 2.8 2.1 4.8 4.7 4.8 1.6 0 2.9-.8 3.7-2-.2 2.2-1 3.6-2.7 4.8h7c-1.7-1.2-2.5-2.6-2.7-4.8.8 1.2 2.1 2 3.7 2 2.6 0 4.7-2 4.7-4.8C21.2 9.2 13.2 3.2 12 1.4z",
+    Suit.DIAMONDS to listOf("M12 1.2L20.6 12 12 22.8 3.4 12z"),
+    Suit.SPADES to listOf("M12 1.4C10.8 3.2 2.8 9.2 2.8 14.1c0 2.8 2.1 4.8 4.7 4.8 1.6 0 2.9-.8 3.7-2-.2 2.2-1 3.6-2.7 4.8h7c-1.7-1.2-2.5-2.6-2.7-4.8.8 1.2 2.1 2 3.7 2 2.6 0 4.7-2 4.7-4.8C21.2 9.2 13.2 3.2 12 1.4z",
     ),
-    Suit.CLUBS to filled(
-        "clubs",
-        "M12 2a4.4 4.4 0 1 1 0 8.8a4.4 4.4 0 1 1 0-8.8z",
+    Suit.CLUBS to listOf("M12 2a4.4 4.4 0 1 1 0 8.8a4.4 4.4 0 1 1 0-8.8z",
         "M6.6 8.9a4.4 4.4 0 1 1 0 8.8a4.4 4.4 0 1 1 0-8.8z",
         "M17.4 8.9a4.4 4.4 0 1 1 0 8.8a4.4 4.4 0 1 1 0-8.8z",
         "M12 9.6a3 3 0 1 1 0 6a3 3 0 1 1 0-6z",
         "M11 13.5c-.2 3.4-1 5.7-2.9 8.1h7.8c-1.9-2.4-2.7-4.7-2.9-8.1z",
     ),
 )
+
+private fun filled(name: String, paths: List<String>): ImageVector =
+    ImageVector.Builder(name, 24.dp, 24.dp, 24f, 24f).apply {
+        paths.forEach { addPath(addPathNodes(it), fill = SolidColor(Color.Black)) }
+    }.build()
+
+private val suitIcons = suitPaths.mapValues { (suit, paths) -> filled(suit.name, paths) }
 
 @Composable
 fun SuitIcon(suit: Suit, size: Dp, modifier: Modifier = Modifier, tint: Color = suitColor(suit)) {
@@ -104,12 +103,16 @@ private fun Modifier.cardPaper(w: Dp): Modifier = drawBehind {
     drawRoundRect(CardBorder.copy(alpha = 0.7f), cornerRadius = r, style = Stroke(0.8.dp.toPx()))
 }
 
+/** O baralho escolhido nas Opções. */
+val LocalDeckStyle = staticCompositionLocalOf { DeckStyle.SIMPLE }
+
 /**
  * Face da carta. O canto (valor e naipe na mesma linha) é o que aparece na tira de uma coluna
- * apertada, por isso é grande. No centro, o naipe grande; nas figuras, a letra numa moldura.
+ * apertada, por isso é grande e igual nos dois baralhos. No simples, o centro leva o naipe grande e,
+ * nas figuras, a letra numa moldura; no clássico, os naipes contados e os retratos.
  */
 @Composable
-fun CardFace(card: Card, modifier: Modifier = Modifier) {
+fun CardFace(card: Card, modifier: Modifier = Modifier, deck: DeckStyle = LocalDeckStyle.current) {
     BoxWithConstraints(modifier.aspectRatio(1f / CARD_ASPECT)) {
         val w = maxWidth
         val h = maxHeight
@@ -124,7 +127,8 @@ fun CardFace(card: Card, modifier: Modifier = Modifier) {
             letterSpacing = if (rank.length > 1) (-0.07).em else 0.em,
             lineHeightStyle = tightLines,
         )
-        Box(Modifier.fillMaxSize().cardPaper(w)) {
+        val classic = deck == DeckStyle.CLASSIC
+        Box(Modifier.fillMaxSize().cardPaper(w).then(if (classic) Modifier.testTag("face-classic").drawBehind { drawClassicArt(card) } else Modifier)) {
             Row(
                 Modifier.padding(start = w * 0.07f, top = w * 0.05f),
                 verticalAlignment = Alignment.CenterVertically,
@@ -132,6 +136,8 @@ fun CardFace(card: Card, modifier: Modifier = Modifier) {
                 Text(rank, style = index, softWrap = false)
                 SuitIcon(card.suit, w * 0.22f, Modifier.padding(start = w * 0.025f))
             }
+            // O miolo clássico ocupa a carta até o pé: sem canto invertido.
+            if (classic) return@Box
             when {
                 card.rank >= 11 -> {
                     // Figura: letra grande numa moldura fina, como um retrato.

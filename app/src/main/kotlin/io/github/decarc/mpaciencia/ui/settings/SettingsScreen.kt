@@ -1,11 +1,14 @@
 package io.github.decarc.mpaciencia.ui.settings
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Switch
@@ -16,12 +19,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
 import io.github.decarc.mpaciencia.R
+import io.github.decarc.mpaciencia.core.model.Card
 import io.github.decarc.mpaciencia.core.model.DrawMode
+import io.github.decarc.mpaciencia.core.model.Suit
 import io.github.decarc.mpaciencia.data.AnimationSpeed
+import io.github.decarc.mpaciencia.data.DeckStyle
 import io.github.decarc.mpaciencia.data.Settings
+import io.github.decarc.mpaciencia.ui.cards.CardFace
 import io.github.decarc.mpaciencia.ui.theme.CapsLabel
+import io.github.decarc.mpaciencia.ui.theme.ChoiceLabel
 import io.github.decarc.mpaciencia.ui.theme.ChoiceRow
 import io.github.decarc.mpaciencia.ui.theme.FeltEdge
 import io.github.decarc.mpaciencia.ui.theme.Gold
@@ -47,6 +56,19 @@ fun SettingsScreen(settings: Settings, onChange: ((Settings) -> Settings) -> Uni
                     { onChange { it.copy(defaultDrawMode = DrawMode.THREE) } },
                     Modifier.testTag("settings-mode-three"), detail = stringResource(R.string.mode_three_level),
                 )
+            }
+            PrintedRule()
+            Section(stringResource(R.string.settings_deck)) {
+                Row(Modifier.padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                    DeckChoice(
+                        stringResource(R.string.deck_simple), DeckStyle.SIMPLE, settings.deckStyle,
+                        { onChange { it.copy(deckStyle = DeckStyle.SIMPLE) } }, Modifier.weight(1f),
+                    )
+                    DeckChoice(
+                        stringResource(R.string.deck_classic), DeckStyle.CLASSIC, settings.deckStyle,
+                        { onChange { it.copy(deckStyle = DeckStyle.CLASSIC) } }, Modifier.weight(1f),
+                    )
+                }
             }
             PrintedRule()
             Row(
@@ -85,6 +107,22 @@ fun SettingsScreen(settings: Settings, onChange: ((Settings) -> Settings) -> Uni
                 }
             }
         }
+    }
+}
+
+private val deckSample = listOf(Card(Suit.HEARTS, 6, 0), Card(Suit.SPADES, 12, 0), Card(Suit.DIAMONDS, 13, 0))
+
+/** Um baralho para escolher: três cartas de amostra e a argola com o nome. As cartas também são o alvo do toque. */
+@Composable
+private fun DeckChoice(label: String, deck: DeckStyle, selected: DeckStyle, onSelect: () -> Unit, modifier: Modifier) {
+    Column(
+        modifier.testTag("settings-deck-${deck.name}")
+            .selectable(deck == selected, role = Role.RadioButton, onClick = onSelect),
+    ) {
+        Row(Modifier.clearAndSetSemantics {}, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            deckSample.forEach { CardFace(it, Modifier.width(54.dp), deck) }
+        }
+        ChoiceLabel(label, deck == selected)
     }
 }
 
