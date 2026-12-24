@@ -128,7 +128,7 @@ fun CardFace(card: Card, modifier: Modifier = Modifier, deck: DeckStyle = LocalD
             lineHeightStyle = tightLines,
         )
         val classic = deck == DeckStyle.CLASSIC
-        Box(Modifier.fillMaxSize().cardPaper(w).then(if (classic) Modifier.testTag("face-classic").drawBehind { drawClassicArt(card) } else Modifier)) {
+        Box(Modifier.fillMaxSize().cardPaper(w).then(if (classic) Modifier.testTag("face-classic").classicArt(card) else Modifier)) {
             Row(
                 Modifier.padding(start = w * 0.07f, top = w * 0.05f),
                 verticalAlignment = Alignment.CenterVertically,
