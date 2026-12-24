@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -32,6 +33,7 @@ import io.github.decarc.mpaciencia.data.FileGameStore
 import io.github.decarc.mpaciencia.data.FileRankingStore
 import io.github.decarc.mpaciencia.data.GiftStore
 import io.github.decarc.mpaciencia.data.settingsDataStore
+import io.github.decarc.mpaciencia.ui.cards.LocalDeckStyle
 import io.github.decarc.mpaciencia.ui.game.GameEntry
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -127,13 +129,15 @@ fun App() {
                 )
             }
             entry<GameRoute> {
-                GameEntry(
-                    vm = vm,
-                    onMissing = { toMenu() },
-                    onOpenMenu = { showInGameMenu = true },
-                    onNewGame = { showNewGame = true },
-                    onExitToMenu = { toMenu() },
-                )
+                CompositionLocalProvider(LocalDeckStyle provides settings.deckStyle) {
+                    GameEntry(
+                        vm = vm,
+                        onMissing = { toMenu() },
+                        onOpenMenu = { showInGameMenu = true },
+                        onNewGame = { showNewGame = true },
+                        onExitToMenu = { toMenu() },
+                    )
+                }
             }
             entry<RulesRoute> { RulesScreen(onBack = { popIfTop(backStack, RulesRoute) }) }
             entry<RankingRoute> {

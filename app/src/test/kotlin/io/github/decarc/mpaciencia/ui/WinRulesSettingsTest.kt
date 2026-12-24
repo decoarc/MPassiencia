@@ -12,7 +12,9 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -21,6 +23,7 @@ import io.github.decarc.mpaciencia.core.ranking.Placement
 import io.github.decarc.mpaciencia.core.ranking.RankEntry
 import io.github.decarc.mpaciencia.data.AnimationSpeed
 import io.github.decarc.mpaciencia.data.DataStoreSettingsStore
+import io.github.decarc.mpaciencia.data.DeckStyle
 import io.github.decarc.mpaciencia.data.Settings
 import io.github.decarc.mpaciencia.ui.game.WinOverlay
 import io.github.decarc.mpaciencia.ui.game.WinResult
@@ -159,10 +162,20 @@ class WinRulesSettingsTest {
     }
 
     @Test
+    fun `choosing the classic deck is persisted`() {
+        showSettings()
+        rule.onNodeWithTag("settings-deck-CLASSIC").performScrollTo().performClick()
+        rule.waitUntil(5_000) { runBlocking { store.settings.first().deckStyle == DeckStyle.CLASSIC } }
+        rule.waitForIdle()
+        rule.onNodeWithTag("settings-deck-CLASSIC").assertIsSelected()
+        rule.onRoot().captureRoboImage("src/test/snapshots/settings_deck.png")
+    }
+
+    @Test
     fun `animation speed off and sound off are persisted`() {
         showSettings()
-        rule.onNodeWithTag("settings-speed-OFF").performClick()
-        rule.onNodeWithTag("settings-sound").performClick()
+        rule.onNodeWithTag("settings-speed-OFF").performScrollTo().performClick()
+        rule.onNodeWithTag("settings-sound").performScrollTo().performClick()
         rule.waitForIdle()
         rule.waitUntil(5_000) {
             runBlocking { store.settings.first().let { it.animationSpeed == AnimationSpeed.OFF && !it.soundOn } }

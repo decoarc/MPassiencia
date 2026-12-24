@@ -22,17 +22,17 @@ class SettingsStoreTest {
     @Test
     fun `defaults are draw one, sound on, normal speed`() = runBlocking {
         val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
-        assertEquals(Settings(DrawMode.ONE, soundOn = true, animationSpeed = AnimationSpeed.NORMAL), open(scope).settings.first())
+        assertEquals(Settings(DrawMode.ONE, soundOn = true, animationSpeed = AnimationSpeed.NORMAL, deckStyle = DeckStyle.SIMPLE), open(scope).settings.first())
         scope.cancel()
     }
 
     @Test
     fun `update persists across a new store instance`() = runBlocking {
         val first = CoroutineScope(Dispatchers.IO + SupervisorJob())
-        open(first).update { it.copy(defaultDrawMode = DrawMode.THREE, soundOn = false, animationSpeed = AnimationSpeed.OFF) }
+        open(first).update { it.copy(defaultDrawMode = DrawMode.THREE, soundOn = false, animationSpeed = AnimationSpeed.OFF, deckStyle = DeckStyle.CLASSIC) }
         first.cancel()
         val second = CoroutineScope(Dispatchers.IO + SupervisorJob())
-        assertEquals(Settings(DrawMode.THREE, soundOn = false, animationSpeed = AnimationSpeed.OFF), open(second).settings.first())
+        assertEquals(Settings(DrawMode.THREE, soundOn = false, animationSpeed = AnimationSpeed.OFF, deckStyle = DeckStyle.CLASSIC), open(second).settings.first())
         second.cancel()
     }
 }
