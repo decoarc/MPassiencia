@@ -1,18 +1,27 @@
 package io.github.decarc.mpaciencia.ui.cards
 
+import android.util.LruCache
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.RoundRect
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Canvas
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.vector.PathParser
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.LayoutDirection
 import io.github.decarc.mpaciencia.core.model.Card
 import io.github.decarc.mpaciencia.core.model.Suit
 import io.github.decarc.mpaciencia.ui.theme.CardBlack
@@ -22,6 +31,9 @@ import io.github.decarc.mpaciencia.ui.theme.Gold
 import io.github.decarc.mpaciencia.ui.theme.GoldShadow
 import io.github.decarc.mpaciencia.ui.theme.Leather
 import io.github.decarc.mpaciencia.ui.theme.LeatherDark
+import kotlin.math.ceil
+import kotlin.math.floor
+import kotlin.math.roundToInt
 
 /*
  * Miolo das cartas do baralho clássico. Tudo em centésimos da largura da carta: a carta vai de
@@ -169,8 +181,34 @@ private fun tintColor(tint: Tint, red: Boolean): Color = when (tint) {
 
 private val FigureSkin = Color(0xFFF8DDBE)
 
+private data class ArtKey(val suit: Suit, val rank: Int, val width: Int)
+
+/** Um baralho inteiro num tamanho, com folga para as amostras das Opções. */
+private val artCache = LruCache<ArtKey, ImageBitmap>(60)
+
+/**
+ * O miolo clássico, desenhado uma vez numa imagem por carta e tamanho. Os traçados pequenos saem
+ * serrilhados quando a placa de vídeo os desenha direto na tela; na imagem, as bordas são suaves.
+ */
+internal fun Modifier.classicArt(card: Card): Modifier = drawWithCache {
+    val width = size.width.roundToInt()
+    if (width <= 0) return@drawWithCache onDrawBehind {}
+    val top = floor(width * (ART_TOP - 1) / 100f)
+    val key = ArtKey(card.suit, card.rank, width)
+    val art = artCache[key] ?: renderArt(card, width, top).also { artCache.put(key, it) }
+    onDrawBehind { drawImage(art, Offset(0f, top)) }
+}
+
+private fun renderArt(card: Card, width: Int, top: Float): ImageBitmap {
+    val image = ImageBitmap(width, ceil(width * (ART_BOTTOM + 1) / 100f - top).toInt())
+    CanvasDrawScope().draw(Density(1f), LayoutDirection.Ltr, Canvas(image), Size(image.width.toFloat(), image.height.toFloat())) {
+        withTransform({ translate(0f, -top) }) { drawClassicArt(card) }
+    }
+    return image
+}
+
 /** Desenha o miolo da carta clássica: os naipes contados, ou o retrato do Valete, da Dama ou do Rei. */
-internal fun DrawScope.drawClassicArt(card: Card) {
+private fun DrawScope.drawClassicArt(card: Card) {
     val color = suitColor(card.suit)
     val unit = size.width / 100f
     withTransform({ scale(unit, unit, Offset.Zero) }) {
